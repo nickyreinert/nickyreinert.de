@@ -3941,109 +3941,25 @@ Cookies und Tracking Grundsätzlich sind Cookies nicht verkehrt. Dabei handelt e
 
 
  herunterladen.</p>
-]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>tools</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Wordpress</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>project_documentation</dc:type></item><item><title>WordPress: Slideshow im Header abhängig vom Inhalt</title><link>https://nickyreinert.de/2016/2016-11-24-wordpress-slideshow-im-header-abhaengig-vom-inhalt/</link><pubDate>Thu, 24 Nov 2016 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2016/2016-11-24-wordpress-slideshow-im-header-abhaengig-vom-inhalt/</guid><description>Heute basteln wir uns in WordPress einen Header, der eine Slideshow mit Bildern anzeigt, abhängig von der Seite, die gerade angezeigt wird. Die Slideshow soll sich die Bilder aus Galerien holen, die der einzelnen Seite zugeordnet sind. Dazu greifen wir auf die “ Benutzerdefinierten Felder ” in …</description><content:encoded><![CDATA[<p>Heute basteln wir uns in <strong>WordPress</strong> einen Header, der eine <strong>Slideshow</strong> mit Bildern anzeigt, abhängig von der Seite, die gerade angezeigt wird. Die Slideshow soll sich die Bilder aus Galerien holen, die der einzelnen Seite zugeordnet sind. Dazu greifen wir auf die &ldquo;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://codex.wordpress.org/Custom_Fields?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Benutzerdefinierten Felder</a>
-
-
-&rdquo; in WordPress sowie die beiden großartigen WordPress-Plugins &ldquo;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://alexrabe.de/wordpress-plugins/nextgen-gallery/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">NextGen Gallery</a>
-
-
-&rdquo; von Alex Raabe und &ldquo;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://uninuni.com/wordpress-plugin-nextgen-smooth-gallery/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Smooth Gallery</a>
-
-
-&rdquo; von uniuni zurück. Wichtig ist, dass man diese <strong>dynamischen Header</strong> ohne großen Aufwand auf jeder beliebigen Seite nutzen kann, damit der Gelegenheitsautor mit möglichst wenig technischen Kenntnissen damit umgehen kann.</p>
-<ol>
-<li>Wir benötigen mehrere Galerien – voll mit Bildern. Wie das funktioniert, möchte ich hier nicht erklären, da das auf der Seite von Alex Raabe sehr gut beschrieben wird. Jede Galerie ist über eine ID eindeutig identifizierbar; ich merke mir erstmal die ID meiner ersten Galerie, die <strong>1</strong>.</li>
-<li>Wir benötigen bei allen unseren Seiten ein benutzerdefiniertes Feld, ich nenne es <strong>&ldquo;gallery-id&rdquo;</strong> und fülle das Feld mit der ID meiner ersten Galerie: <strong>1</strong>.</li>
-<li>Wir benötigen in der <code>header.php</code> folgenden Code dort, wo wir ihn benötigen ;) (macht z. B. im Header-Container Sinn):</li>
-</ol>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span> <span class="k">echo</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s2">&#34;the_content&#34;</span><span class="p">,</span> <span class="s1">&#39;[smooth=id:1;]&#39;</span> <span class="p">);</span> <span class="cp">?&gt;</span><span class="err">
-</span></span></span></code></pre></div><p>Nun würden wir aber immer die Galerie mit der ID <strong>1</strong> anzeigen. Wir wollen aber die Galerie sehen, deren ID auf der Seite im benutzerdefinierten Feld genannt wurde. Diesen Wert liest man folgendermaßen aus:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="nx">get_post_meta</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;gallery-id&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
-</span></span></code></pre></div><ul>
-<li><code>$post-&gt;ID</code> gibt die ID der aktuellen Seite zurück (nicht zu verwechseln mit der Galerie-ID!).</li>
-<li><code>'gallery-id'</code> ist der Name unseres benutzerdefinierten Felds.</li>
-<li><code>true</code> gibt an, dass ein <strong>String</strong> und kein <strong>Array</strong> zurückgegeben wird – wichtig!</li>
-</ul>
-<p>Und wenn diese Zeile nun mit der ersten Code-Zeile kombiniert wird, sieht es folgendermaßen aus:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">echo</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s2">&#34;the_content&#34;</span><span class="p">,</span> <span class="s1">&#39;[smooth=id:&#39;</span> <span class="o">.</span> <span class="nx">get_post_meta</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;gallery-id&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">)</span> <span class="o">.</span> <span class="s1">&#39;;]&#39;</span> <span class="p">);</span>
-</span></span></code></pre></div><p>Fertig. Nun muss der Autor der Seiten nur noch daran denken, das benutzerdefinierte Feld der jeweiligen Seite mit der gewünschten Galerie-ID zu füllen.</p>
-]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Wordpress</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item><item><title>WooCommerce und Permalinks</title><link>https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/</link><pubDate>Wed, 16 Apr 2014 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/</guid><description>Für gewöhnlich versucht man in WordPress SEO-freundliche Permalinks zu verwenden. Dies geschieht über die Einstellungen der Permalinks und dort z.B. über die Option “Beitragsname”. Nutzt man nun WooCommerce und ändert auch dort die Darstellung der Permalinks (im gleichen Menü) auf z.B. Shop-Basis, …</description><content:encoded><![CDATA[<p>Für gewöhnlich versucht man in WordPress <strong>SEO-freundliche Permalinks</strong> zu verwenden. Dies geschieht über die <strong>Einstellungen</strong> der <strong>Permalinks</strong> und dort z.B. über die Option &ldquo;<strong>Beitragsname</strong>&rdquo;. Nutzt man nun <strong>WooCommerce</strong> und ändert auch dort die Darstellung der Permalinks (im gleichen Menü) auf z.B. Shop-Basis, lassen sich zunächst die Produkte wie gewohnt mit den &ldquo;hübschen&rdquo; Permalinks darstellen. Doch leider funktioniert die <strong>Verlinkung der Kategorien</strong> nicht. Wordpress zeigt einen 404-Fehler an. Das Problem zu beheben ist allerdings recht einfach: In den Einstellungen der Permalinks muss im <strong>Bereich &ldquo;Optional&rdquo;</strong> ein Wert für <strong>&ldquo;Kategorie-Basis Produkte&rdquo;</strong> angegeben werden. Jetzt sollten die Permalinks auch für die Kategorien funktionieren!</p>
-<img src="https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/wordpress-permalinks-woocommerce.png" alt="Worpdress Permalinks in Woocommerce">]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>troubleshooting_guide</dc:type></item><item><title>Wordpress-Security Checkliste</title><link>https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/</link><pubDate>Sat, 01 Jan 2000 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/</guid><description>Wordpress hat unter den Content-Management-Systemen im Internet mittlerweile einen Marktanteil von 60% erreicht und lockt mit dieser Verbreitung natürlich auch kriminelle Geister an. So schwirren immer wieder Nachrichten über Sicherheitslücken und gehackte WP-Seiten durch die einschlägigen Medien. …</description><content:encoded><![CDATA[<img src="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/image-1.png" alt="alt text"><p><strong>Wordpress</strong> hat unter den Content-Management-Systemen im Internet mittlerweile einen Marktanteil von <strong>60%</strong> erreicht und lockt mit dieser Verbreitung natürlich auch kriminelle Geister an. So schwirren immer wieder Nachrichten über Sicherheitslücken und gehackte WP-Seiten durch die einschlägigen Medien. Aus diesem Grund will ich mal meine Erfahrungen in Bezug auf <strong>Wordpress-Sicherheit</strong> an dieser Stelle zusammenfassen – und zwar so kompakt wie möglich, damit diese Information als <strong>Checkliste</strong> genutzt werden kann.</p>
+]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>tools</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Wordpress</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>project_documentation</dc:type></item><item><title>Wordpress-Security Checkliste</title><link>https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/</link><pubDate>Mon, 01 Jan 2018 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/</guid><description>Checkliste für die Absicherung von WordPress: Updates, Staging, Backups, .htaccess-Schutz, Dateirechte und PHP-Konfiguration für jedes Hosting-Szenario.</description><content:encoded><![CDATA[<img src="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/image-1.png" alt="alt text"><p><strong>Wordpress</strong> hat unter den Content-Management-Systemen im Internet mittlerweile einen Marktanteil von <strong>60%</strong> erreicht und lockt mit dieser Verbreitung natürlich auch kriminelle Geister an. So schwirren immer wieder Nachrichten über Sicherheitslücken und gehackte WP-Seiten durch die einschlägigen Medien. Aus diesem Grund will ich mal meine Erfahrungen in Bezug auf <strong>Wordpress-Sicherheit</strong> an dieser Stelle zusammenfassen – und zwar so kompakt wie möglich, damit diese Information als <strong>Checkliste</strong> genutzt werden kann.</p>
 <p>Wenn du Betreiber einer Wordpress-Seite bist, gibt es dafür drei Wege und unterschiedliche Freiheiten, sich selber um die Sicherheit der WP-Installation zu kümmern – im Folgenden die &ldquo;Freiheitsgrade&rdquo; genannt: Bei <strong>&ldquo;Wordpress as a Service&rdquo;</strong> greifst du auf ein Angebot zurück, das bekannteste ist wordpress.com, bei dem du nur Zugriff auf das Backend hast und dementsprechend wenig Konfigurationsmöglichkeiten. Als Nutzer eines <strong>Shared Hosting</strong> hast du zusätzlich die Möglichkeit, per FTP oder SSH auf den Webspace zu gelangen und dort Einstellungen vorzunehmen. Und schließlich gibt es noch die Möglichkeit, einen <strong>eigenen Server</strong> zu nutzen, bei dem du dich auch um die Konfiguration auf Systemebene, also des Webservers, kümmern musst. In dieser Reihenfolge möchte ich nun im Folgenden zusammenfassen, welche Möglichkeiten du hast, deine WP-Installation etwas sicherer zu gestalten.</p>
 <h2 id="aktuelle-updates">Aktuelle Updates</h2>
 <p>Zunächst zum Offensichtlichen: <strong>Sicherheitsupdates</strong>. Die automatischen Updates des WP-Cores (also dem, was WP ausmacht) sind mit jedem Freiheitsgrad konfigurierbar, bergen aber auch Risiken. So hatte z. B. das Update auf Version 4.9.3 Anfang 2018 den Auto-Update-Mechanismus deaktiviert. Spätere Sicherheitsupdates würden also ignoriert werden. Grundsätzlich ist das Auto-Update nur für sog. <strong>Minor-Versionen</strong> zu empfehlen, wodurch Sicherheitslücken und Bugs behoben werden. Wer diese Funktion auf einem Test-System auch für <strong>Major-Versionen</strong> aktivieren möchte, muss in der <code>wp-config.php</code> folgenden Parameter setzen:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="nx">define</span><span class="p">(</span> <span class="s1">&#39;WP_AUTO_UPDATE_CORE&#39;</span><span class="p">,</span> <span class="s1">&#39;true&#39;</span> <span class="p">);</span>
 </span></span></code></pre></div><p>(Der Parameter ist per default auf <em>minor</em> gesetzt.) Grundsätzlich ist das aber nicht zu empfehlen: Denn bevor ein großes Update eingespielt wird, sollte das auf Herz und Nieren und natürlich auf Kompatibilität mit den vorhandenen Themes und Plugins getestet werden. Dazu sollte man ein <strong>Staging-System</strong> einrichten, worauf ich im nächsten Absatz eingehe.</p>
 <h2 id="ein-staging-system-nutzen">Ein Staging-System nutzen</h2>
+<figure>
+  <a href="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/staging-system-diagram.png" target="_blank" class="image-link center" title="Click to view full size">
+    <img 
+      src="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/staging-system-diagram.png" 
+      alt="Diagramm: Live-System wird als Kopie auf ein Staging-System gespiegelt, dort werden Plugins, Updates und Theme-Änderungen getestet."
+      width="500"
+      loading="lazy"
+    />
+  </a>
+  
+</figure>
+
 <p>Die Sicherheit der WP-Installation kann nicht nur durch Malware oder Angriffe von außen gefährdet werden, sondern auch durch Bedienfehler. Ein wichtiger Baustein ist also ein <strong>Staging-System</strong>. Das ist im weitesten Sinne eine exakte Kopie der aktuellen WP-Installation. Das Staging-System erfüllt eine Reihe von Funktionen:</p>
 <ul>
 <li>Testen von Plugins und Updates auf Kompatibilität</li>
@@ -4052,6 +3968,18 @@ Cookies und Tracking Grundsätzlich sind Cookies nicht verkehrt. Dabei handelt e
 </ul>
 <p>Wie ein Staging-System eingerichtet wird, habe ich hier genauer erklärt. Was es mit dem zweiten Punkt auf sich hat, erkläre ich weiter unten.</p>
 <h2 id="regelmäßige-backups">Regelmäßige Backups</h2>
+<figure>
+  <a href="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/backup-offsite-diagram.png" target="_blank" class="image-link center" title="Click to view full size">
+    <img 
+      src="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/backup-offsite-diagram.png" 
+      alt="Diagramm: Backup wird vom WordPress-Server auf einen externen Speicherort wie FTP oder Cloud kopiert, nicht nur auf denselben Server."
+      width="500"
+      loading="lazy"
+    />
+  </a>
+  
+</figure>
+
 <p>Auch <strong>Backups</strong> sind ein wichtiger Teil eines Sicherheitskonzeptes. Hier gibt es je nach Freiheitsgrad verschiedene Möglichkeiten. Als Plugin empfehle ich zunächst das sehr weit verbreitete <strong>Updraft</strong>. Das Backup sollte unbedingt auf einen anderen Ort kopiert werden. Updraft unterstützt in der kostenlosen Version z. B. FTP. Wer kein Problem mit Dropbox oder Google Drive hat, kann natürlich auch die Cloud nutzen. Updraft unterstützt die Verschlüsselung der Datenbank-Sicherung nur in der bezahlten Version. Wer mit personenbezogenen Daten hantiert, sollte sich diese Funktion unbedingt zulegen!</p>
 <p>Eine bessere Alternative, die aber nur ab dem zweiten Freiheitsgrad möglich ist, ist das Backup über die <strong>Kommandozeile</strong>. Das ist vor allem dann unumgänglich, wenn die WP-Installation sehr groß ist und nicht mehr mit den gängigen Plugins durchführbar ist. Außerdem funktioniert das unabhängig von Wordpress und kann demnach auch nicht durch andere Plugins beeinträchtigt werden. Wie genau man das einrichtet und vor allem auch die Wiederherstellung, habe ich in diesem Beitrag genauer beschrieben.</p>
 <h2 id="plugin-sparsamkeit">Plugin-Sparsamkeit</h2>
@@ -4163,6 +4091,18 @@ Cookies und Tracking Grundsätzlich sind Cookies nicht verkehrt. Dabei handelt e
 
  nutzen.</p>
 <h3 id="den-admin-bereich-verstecken">Den Admin-Bereich verstecken</h3>
+<figure>
+  <a href="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/admin-login-redirect.gif" target="_blank" class="image-link center" title="Click to view full size">
+    <img 
+      src="https://nickyreinert.de/2000/2000-01-01-wordpress-security-checkliste/admin-login-redirect.gif" 
+      alt="Animation: Aufruf der Standard-Login-Adresse wp-login.php wird mit 403 blockiert, der neue Login-Pfad /cms zeigt das Anmeldeformular."
+      width="500"
+      loading="lazy"
+    />
+  </a>
+  
+</figure>
+
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-apache" data-lang="apache"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="nt">&lt;IfModule</span> <span class="s">mod_rewrite.c</span><span class="nt">&gt;</span>
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl">    <span class="nb">RewriteEngine</span> <span class="k">on</span>
 </span></span><span class="line"><span class="ln"> 3</span><span class="cl">    <span class="nb">RewriteBase</span> /
@@ -4224,7 +4164,7 @@ siehe auch
 
 https://www.kuketz-blog.de/basisschutz-wordpress-absichern-teil1
 
-https://fastwp.de/487
+https://web.archive.org/web/20150219232116/http://fastwp.de:80/487/
 
 ```bash
 chown user:user -R *
@@ -4253,4 +4193,100 @@ disable_functions =exec,passthru,shell_exec,system,proc_open,popen,curl_exec,cur
 
 ## PHP-FPM?
 
-Normalerweise ruft der Apache-Webserver den PHP-Interpreter jedes mal erneut auf. Der Nachteil: Viel Speicherverbrauch, lange Ladezeiten und ein globaler Benutzer. Etwas schneller ist FastCGI. Dabei läuft der Interpreter permanent im Hintergrund. FPM startet nicht nur einen sondern mehrere PHP-Prozesse im Hintergrund. -->]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>security_checklist</dc:type></item></channel></rss>
+Normalerweise ruft der Apache-Webserver den PHP-Interpreter jedes mal erneut auf. Der Nachteil: Viel Speicherverbrauch, lange Ladezeiten und ein globaler Benutzer. Etwas schneller ist FastCGI. Dabei läuft der Interpreter permanent im Hintergrund. FPM startet nicht nur einen sondern mehrere PHP-Prozesse im Hintergrund. -->]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>blog</category><category>wordpress</category><category>anleitungen</category><dc:subject>Lesezeit: 6 Minuten</dc:subject><dc:type>guide</dc:type></item><item><title>WordPress: Slideshow im Header abhängig vom Inhalt</title><link>https://nickyreinert.de/2016/2016-11-24-wordpress-slideshow-im-header-abhaengig-vom-inhalt/</link><pubDate>Thu, 24 Nov 2016 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2016/2016-11-24-wordpress-slideshow-im-header-abhaengig-vom-inhalt/</guid><description>Heute basteln wir uns in WordPress einen Header, der eine Slideshow mit Bildern anzeigt, abhängig von der Seite, die gerade angezeigt wird. Die Slideshow soll sich die Bilder aus Galerien holen, die der einzelnen Seite zugeordnet sind. Dazu greifen wir auf die “ Benutzerdefinierten Felder ” in …</description><content:encoded><![CDATA[<p>Heute basteln wir uns in <strong>WordPress</strong> einen Header, der eine <strong>Slideshow</strong> mit Bildern anzeigt, abhängig von der Seite, die gerade angezeigt wird. Die Slideshow soll sich die Bilder aus Galerien holen, die der einzelnen Seite zugeordnet sind. Dazu greifen wir auf die &ldquo;
+
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+    
+      
+    
+  
+
+  
+  <a href="http://codex.wordpress.org/Custom_Fields?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Benutzerdefinierten Felder</a>
+
+
+&rdquo; in WordPress sowie die beiden großartigen WordPress-Plugins &ldquo;
+
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+    
+      
+    
+  
+
+  
+  <a href="http://alexrabe.de/wordpress-plugins/nextgen-gallery/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">NextGen Gallery</a>
+
+
+&rdquo; von Alex Raabe und &ldquo;
+
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+    
+      
+    
+  
+
+  
+  <a href="http://uninuni.com/wordpress-plugin-nextgen-smooth-gallery/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Smooth Gallery</a>
+
+
+&rdquo; von uniuni zurück. Wichtig ist, dass man diese <strong>dynamischen Header</strong> ohne großen Aufwand auf jeder beliebigen Seite nutzen kann, damit der Gelegenheitsautor mit möglichst wenig technischen Kenntnissen damit umgehen kann.</p>
+<ol>
+<li>Wir benötigen mehrere Galerien – voll mit Bildern. Wie das funktioniert, möchte ich hier nicht erklären, da das auf der Seite von Alex Raabe sehr gut beschrieben wird. Jede Galerie ist über eine ID eindeutig identifizierbar; ich merke mir erstmal die ID meiner ersten Galerie, die <strong>1</strong>.</li>
+<li>Wir benötigen bei allen unseren Seiten ein benutzerdefiniertes Feld, ich nenne es <strong>&ldquo;gallery-id&rdquo;</strong> und fülle das Feld mit der ID meiner ersten Galerie: <strong>1</strong>.</li>
+<li>Wir benötigen in der <code>header.php</code> folgenden Code dort, wo wir ihn benötigen ;) (macht z. B. im Header-Container Sinn):</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span> <span class="k">echo</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s2">&#34;the_content&#34;</span><span class="p">,</span> <span class="s1">&#39;[smooth=id:1;]&#39;</span> <span class="p">);</span> <span class="cp">?&gt;</span><span class="err">
+</span></span></span></code></pre></div><p>Nun würden wir aber immer die Galerie mit der ID <strong>1</strong> anzeigen. Wir wollen aber die Galerie sehen, deren ID auf der Seite im benutzerdefinierten Feld genannt wurde. Diesen Wert liest man folgendermaßen aus:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="nx">get_post_meta</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;gallery-id&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span>
+</span></span></code></pre></div><ul>
+<li><code>$post-&gt;ID</code> gibt die ID der aktuellen Seite zurück (nicht zu verwechseln mit der Galerie-ID!).</li>
+<li><code>'gallery-id'</code> ist der Name unseres benutzerdefinierten Felds.</li>
+<li><code>true</code> gibt an, dass ein <strong>String</strong> und kein <strong>Array</strong> zurückgegeben wird – wichtig!</li>
+</ul>
+<p>Und wenn diese Zeile nun mit der ersten Code-Zeile kombiniert wird, sieht es folgendermaßen aus:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="k">echo</span> <span class="nx">apply_filters</span><span class="p">(</span> <span class="s2">&#34;the_content&#34;</span><span class="p">,</span> <span class="s1">&#39;[smooth=id:&#39;</span> <span class="o">.</span> <span class="nx">get_post_meta</span><span class="p">(</span><span class="nv">$post</span><span class="o">-&gt;</span><span class="na">ID</span><span class="p">,</span> <span class="s1">&#39;gallery-id&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">)</span> <span class="o">.</span> <span class="s1">&#39;;]&#39;</span> <span class="p">);</span>
+</span></span></code></pre></div><p>Fertig. Nun muss der Autor der Seiten nur noch daran denken, das benutzerdefinierte Feld der jeweiligen Seite mit der gewünschten Galerie-ID zu füllen.</p>
+]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Wordpress</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item><item><title>WooCommerce und Permalinks</title><link>https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/</link><pubDate>Wed, 16 Apr 2014 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/</guid><description>Für gewöhnlich versucht man in WordPress SEO-freundliche Permalinks zu verwenden. Dies geschieht über die Einstellungen der Permalinks und dort z.B. über die Option “Beitragsname”. Nutzt man nun WooCommerce und ändert auch dort die Darstellung der Permalinks (im gleichen Menü) auf z.B. Shop-Basis, …</description><content:encoded><![CDATA[<p>Für gewöhnlich versucht man in WordPress <strong>SEO-freundliche Permalinks</strong> zu verwenden. Dies geschieht über die <strong>Einstellungen</strong> der <strong>Permalinks</strong> und dort z.B. über die Option &ldquo;<strong>Beitragsname</strong>&rdquo;. Nutzt man nun <strong>WooCommerce</strong> und ändert auch dort die Darstellung der Permalinks (im gleichen Menü) auf z.B. Shop-Basis, lassen sich zunächst die Produkte wie gewohnt mit den &ldquo;hübschen&rdquo; Permalinks darstellen. Doch leider funktioniert die <strong>Verlinkung der Kategorien</strong> nicht. Wordpress zeigt einen 404-Fehler an. Das Problem zu beheben ist allerdings recht einfach: In den Einstellungen der Permalinks muss im <strong>Bereich &ldquo;Optional&rdquo;</strong> ein Wert für <strong>&ldquo;Kategorie-Basis Produkte&rdquo;</strong> angegeben werden. Jetzt sollten die Permalinks auch für die Kategorien funktionieren!</p>
+<img src="https://nickyreinert.de/2014/2014-04-16-woocommerce-und-permalinks/wordpress-permalinks-woocommerce.png" alt="Worpdress Permalinks in Woocommerce">]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>troubleshooting_guide</dc:type></item></channel></rss>
