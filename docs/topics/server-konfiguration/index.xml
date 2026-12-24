@@ -7,32 +7,7 @@
 <li><strong>Plugin-Sparksamkeit</strong> - jedes zusätzliche Plugin ist nicht nur ein potentielles Sicherheitsrisiko, sondern lässt deine Seite auch unnötig anwachsen. Versuche so viele Funktionen wie möglich selber umzusetzen. Ein Child-Theme erlaubt dir in der <strong>functions.php</strong> nicht nur Anpassungen des Layouts sondern auch des Funktionsumfanges vorzunehmen.</li>
 <li><strong>Updates</strong> - Halte WordPress, Plugins und Themes immer auf dem neuesten Stand. Verzichte möglichst auf Plugins und Themes, die lange nicht aktualisiert wurden.</li>
 <li><strong>Page Builder</strong> - 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/wordpress-page-builder-pro-und-contra/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">ich bin wahrlich kein Fan von Page-Buildern</a>
-
-
-, auch wenn es da draußen relativ performante Vertreter dieser Art gibt. Allerdings wohnt jedem Page-Builder in der Regel ein Problem inne: Sie kommen mit einer Menge von Funktionen, die du oft nicht benötigst, die aber trotzdem Ressourcen verbrauchen.</li>
+<a href="https://www.nickyreinert.de/wordpress-page-builder-pro-und-contra/" target="_blank" rel="noopener noreferrer">ich bin wahrlich kein Fan von Page-Buildern</a>, auch wenn es da draußen relativ performante Vertreter dieser Art gibt. Allerdings wohnt jedem Page-Builder in der Regel ein Problem inne: Sie kommen mit einer Menge von Funktionen, die du oft nicht benötigst, die aber trotzdem Ressourcen verbrauchen.</li>
 </ul>
 <p>Nun, da das geklärt ist und ich meinen Unmut über Page-Builder mal wieder unterbringen konnte: Was kannst du aktiv tun, um die <strong>Geschwindigkeit und Sicherheit</strong> zu optimieren? Im Folgenden werden wir Änderungen an drei Dateien vornehmen:</p>
 <ul>
@@ -41,32 +16,7 @@
 <li>wp-config.php</li>
 </ul>
 <p>Du findest alle drei Dateien auf 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/nickyreinert/wordPressSettings/tree/master?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">github.com</a>
-
-
-.</p>
+<a href="https://github.com/nickyreinert/wordPressSettings/tree/master" target="_blank" rel="noopener noreferrer">github.com</a>.</p>
 <h2 id="warnung">Warnung</h2>
 <p>Da es sich mitunter um sehr tiefe Eingriffe in die WordPress-Mechanik handelt, folgender wichtiger Hinweis:</p>
 <p>Nehme die hier beschriebenen Änderungen niemals an einer Live-Installation vor; teste sie in einer geschützten Umgebung und übertrage sie dann sorgfältig und ggf. nacheinander in das Live-System!</p>
@@ -79,62 +29,12 @@
 <li>Nutze ein &ldquo;kryptisches&rdquo; <strong>Tabellen-Prefix</strong> (z.B. x02349d_), um das Auffinden der WordPress-Tabellen in der Datenbank zu erschweren. Bei Angriffen über <strong>SQL-Injection</strong> wird oft vom Standard-Prefix (wp_) ausgegangen.</li>
 <li>Ach ja, und nein: Verschiebe nicht die <strong>wp-admin</strong>-URL - das erzeugt mehr Unruhe im System, als dass es nutzt. Hier reicht der zusätzliche Schutz mit <strong>HTTP Basic Auth</strong>.</li>
 <li>Setze korrekte Dateirechte ein, um zu vermeiden, dass jemand deine PHP-Dateien ändern und Schadcode einfügen kann (das ist ein etwas größeres Thema auf Serverseite, 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://binary-butterfly.de/artikel/dateirechte-wie-stelle-ich-das-bei-meinem-hoster-ein/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">was hier ganz gut beschrieben ist</a>
-
-
-).</li>
+<a href="https://binary-butterfly.de/artikel/dateirechte-wie-stelle-ich-das-bei-meinem-hoster-ein/" target="_blank" rel="noopener noreferrer">was hier ganz gut beschrieben ist</a>).</li>
 <li>Kein Standard-Passwort. Ok. Muss ich das wirklich erwähnen? ;)</li>
 </ul>
 <h2 id="emoticons-und-emojis">Emoticons und Emojis</h2>
 <p>Emojis sind zwar unstrittig ein fester Bestandteil der modernen Kommunikation, was nicht heißt, dass man sie überall nutzen muss. In WordPress gehören sie leider zum Standard, was die Ladezeit verringert. Um sich der kleinen Kecker zu entledigen, ist eine ganze Menge PHP-Code (
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://kinsta.com/de/wissensdatenbank/deaktivierst-emojis-wordpress/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">lose basierend auf diesem Beitrag</a>
-
-
-):</p>
+<a href="https://kinsta.com/de/wissensdatenbank/deaktivierst-emojis-wordpress/" target="_blank" rel="noopener noreferrer">lose basierend auf diesem Beitrag</a>):</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln"> 1</span><span class="cl">function disable_emojis() {
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl">    remove_action( &#39;wp_head&#39;, &#39;print_emoji_detection_script&#39;, 7 );
 </span></span><span class="line"><span class="ln"> 3</span><span class="cl">    remove_action( &#39;admin_print_scripts&#39;, &#39;print_emoji_detection_script&#39; );
@@ -262,32 +162,7 @@
 </span></span><span class="line"><span class="ln">11</span><span class="cl"><span class="p">}</span>
 </span></span></code></pre></div><h2 id="google-fonts-deaktivieren">Google Fonts deaktivieren</h2>
 <p>Die Einbindung der Fonts über Google ist bequem, birgt neben dem Performance-Nachteil aber unter Umständen auch ein Datenschutz problem. (Grundsätzlich solltest du versuchen, alle Ressourcen von deinem Server zu laden und auch auf CDN zu verzichten - 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://binary-butterfly.de/artikel/warum-dir-ein-cdn-vermutlich-keinen-geschwindigkeitsvorteil-bringen-wird/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">das bringt selten einen Vorteil</a>
-
-
-.)</p>
+<a href="https://binary-butterfly.de/artikel/warum-dir-ein-cdn-vermutlich-keinen-geschwindigkeitsvorteil-bringen-wird/" target="_blank" rel="noopener noreferrer">das bringt selten einen Vorteil</a>.)</p>
 <p>Leider ist das Entfernen nicht ohne weiteres möglich. Du musst erst herausfinden, unter welchem Handler das Theme die Google Fonts einbindet (Eine Liste bekannter Themes und der verwendeten Font-Handler findest du hier.) Dazu durchsuchst du die functions.php nach z.B. Google. Für das Theme Rowling sieht das dann folgendermaßen aus:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">wp_register_style( &#39;rowling_google_fonts&#39;, &#39;//fonts.googleapis.com/css?family=Lato:400,700,900,400italic,700italic|Merriweather:700,900,400italic&#39; );
 </span></span></code></pre></div><p>Der Handler lautet also &ldquo;<strong>rowling_google_fonts</strong>&rdquo;. Auf gehts:</p>
@@ -304,67 +179,13 @@
 Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu setzt du in der wp-config.php folgenden Parameter:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">define(&#39;WP_POST_REVISIONS&#39;, 5);
 </span></span></code></pre></div><p>Die Fünf beschreibt die Anzahl der erlaubten Revisionen. Du kannst die Zahl natürlich beliebig anpassen. Damit ist es aber noch nicht getan, du solltest die alten Revisionen natürlich noch aufräumen. Dazu kannst du dir das Plugin 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://de.wordpress.org/plugins/wp-sweep/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">WP Sweep installieren</a>
-
-
-. Du kannst nun ganz bequem alle Revisionen löschen:</p>
+<a href="https://de.wordpress.org/plugins/wp-sweep/" target="_blank" rel="noopener noreferrer">WP Sweep installieren</a>. Du kannst nun ganz bequem alle Revisionen löschen:</p>
 <img src="https://nickyreinert.de/2020/2020-07-01-leitfaden-fur-ein-sicheres-und-schnelles-wordpress-setup/images/grafik-2-700x102.png" alt=""><p>Alle Revisionen mit WP Sweep löschen</p>
 <h2 id="oembeds-deaktivieren">oEmbeds deaktivieren</h2>
 <p>Hierbei handelt es sich um ein Feature, das WordPress seit Version 4.4 mitbringt, die sogenannten Embeds. Dir ist es vielleicht schon mal aufgefallen: Beim Einfügen von URL in den Beitrag, wird nicht die URL angezeigt, sondern eine Art Snippet mit zusätzlichne Informationen und sogar einer Vorschau. Das sieht schick aus, braucht aber vielleicht nicht jeder. Wenn du Embed also nicht benötigst, erspart dir das wieder ein paar Zeilen im HTML-Header und sogar eine zusätzliche JavaScript-Bibliothek:</p>
 <img src="https://nickyreinert.de/2020/2020-07-01-leitfaden-fur-ein-sicheres-und-schnelles-wordpress-setup/images/grafik-4-700x52.png" alt=""><p>Die Embed-Bibliothek von WordPress</p>
 <p>Füge dazu folgendes in die <strong>functions.php</strong> ein (
-
-
-
-
-
-  
-  
-
-  
-  
-    
-    
-    
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://kinsta.com/de/wissensdatenbank/deaktivierst-embeds-wordpress/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous#disable-embeds-code" target="_blank" rel="noopener noreferrer">Quelle</a>
-
-
-):</p>
+<a href="https://kinsta.com/de/wissensdatenbank/deaktivierst-embeds-wordpress/#disable-embeds-code" target="_blank" rel="noopener noreferrer">Quelle</a>):</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln"> 1</span><span class="cl">add_action( &#39;init&#39;, &#39;disable_embeds_code_init&#39;, 9999 );
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl">
 </span></span><span class="line"><span class="ln"> 3</span><span class="cl">function disable_embeds_code_init() {
@@ -397,58 +218,8 @@ Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu set
 </span></span></code></pre></div><p>Und so deaktivierst du den Spaß:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">remove_action( &#39;wp_head&#39;, &#39;wlwmanifest_link&#39;);
 </span></span></code></pre></div><p>Weiter geht es mit dem Verweis zum <strong>Shortlink</strong> des jeweiligen Beitrages. Shortlinks sind praktisch, um mit kurzem URL auf Inhalte deiner Webseite zu verweisen. Anstatt dem langen Permalink 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.example.com/das-ist-mein-allererster-beitrag-hier-und-ich-liebe-es?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.example.com/das-ist-mein-allererster-beitrag-hier-und-ich-liebe-es</a>
-
-
- nutzt du z.B. einfach <strong>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.example.com/?p=1&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.example.com/?p=1</a>
-
-
-</strong>. Wenn du das nicht brauchst, entferne den Shortlink-Verweis aus dem HTML-Header und dem HTTP-Antwort-Header:</p>
+<a href="https://www.example.com/das-ist-mein-allererster-beitrag-hier-und-ich-liebe-es" target="_blank" rel="noopener noreferrer">www.example.com/das-ist-mein-allererster-beitrag-hier-und-ich-liebe-es</a> nutzt du z.B. einfach <strong>
+<a href="https://www.example.com/?p=1" target="_blank" rel="noopener noreferrer">www.example.com/?p=1</a></strong>. Wenn du das nicht brauchst, entferne den Shortlink-Verweis aus dem HTML-Header und dem HTTP-Antwort-Header:</p>
 <img src="https://nickyreinert.de/2020/2020-07-01-leitfaden-fur-ein-sicheres-und-schnelles-wordpress-setup/images/grafik-3-700x336.png" alt=""><p>Der Shortlink-Verweis im HTTP-Header</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">remove_action( &#39;wp_head&#39;, &#39;wp_shortlink_wp_head&#39;);
 </span></span><span class="line"><span class="ln">2</span><span class="cl">
@@ -469,32 +240,7 @@ Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu set
 <p>Wenn du immer noch nicht zufrieden bist, kannst du auch auf ein Cache-Plugin zurück greifen. Das sorgt dafür, dass die Seiten nicht bei jedem Aufruf komplett neu über PHP erstellt, sondern statische Inhalte ausgeliefert werden. Das bringt noch mal einen enormen Geschwindigkeitsgewinn.</p>
 <h2 id="die-xml-rpc-schnittstelle-deaktivieren">Die XML-RPC-Schnittstelle deaktivieren</h2>
 <p>XML-RPC steht für Extensible Markup Language Remote Procedure Call. Klingt kompliziert, ist es auch. Dabei handelt es sich um eine Schnittstelle. mit der du, ganz einfach gesagt, WordPress steuern kannst, ohne auf das Backend zuzugreifen (
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.kuketz-blog.de/wordpress-angriffe-auf-die-xmlrpc-schnittstelle-xmlrpc-php-unterbinden/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">mehr Hintergründe dazu hier</a>
-
-
-). Wenn du diese Schnittstelle deaktivierst, verlierst du also Funktionalität, wie z.B. <strong>Pingbacks</strong> oder das <strong>Verwalten von WordPress mit einer externen App</strong>. Auch Jetpack greift auf die XML-RPC zu! Du gewinnst aber auch etwas an Sicherheit dazu. Entscheide selber.</p>
+<a href="https://www.kuketz-blog.de/wordpress-angriffe-auf-die-xmlrpc-schnittstelle-xmlrpc-php-unterbinden/" target="_blank" rel="noopener noreferrer">mehr Hintergründe dazu hier</a>). Wenn du diese Schnittstelle deaktivierst, verlierst du also Funktionalität, wie z.B. <strong>Pingbacks</strong> oder das <strong>Verwalten von WordPress mit einer externen App</strong>. Auch Jetpack greift auf die XML-RPC zu! Du gewinnst aber auch etwas an Sicherheit dazu. Entscheide selber.</p>
 <p>In den aktuellen Apache-Versionen (ab 2.4) sperrst du den Zugriff auf xmlrpc.php in der .htaccess-Datei folgendermaßen:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">&lt;FilesMatch &#34;(^\.|wp-config\.php|xmlrpc\.php|(?&lt;!robots)\.txt|(liesmich|readme)\.*)&#34;&gt;
 </span></span><span class="line"><span class="ln">2</span><span class="cl">   Require all denied
@@ -505,32 +251,7 @@ Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu set
 </span></span><span class="line"><span class="ln">3</span><span class="cl"># XML RPC Verweis aus Header entfernen
 </span></span><span class="line"><span class="ln">4</span><span class="cl">remove_action(&#39;wp_head&#39;, &#39;rsd_link&#39;);
 </span></span></code></pre></div><p>Allerdings ist das ganze Sub-System weiterhin aktiv. 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.scottbrownconsulting.com/2020/03/two-ways-to-fully-disable-wordpress-xml-rpc/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Willst du das also komplett deaktivieren</a>
-
-
-, füge der functions.php folgendes hinzu:</p>
+<a href="https://www.scottbrownconsulting.com/2020/03/two-ways-to-fully-disable-wordpress-xml-rpc/" target="_blank" rel="noopener noreferrer">Willst du das also komplett deaktivieren</a>, füge der functions.php folgendes hinzu:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">// disable xmlrpc
 </span></span><span class="line"><span class="ln">2</span><span class="cl">function remove_xmlrpc_methods( $methods ) {
 </span></span><span class="line"><span class="ln">3</span><span class="cl">  return array();
@@ -542,32 +263,7 @@ Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu set
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">remove_action(&#39;wp_head&#39;, &#39;rest_output_link_wp_head&#39;, 10);
 </span></span><span class="line"><span class="ln">2</span><span class="cl">remove_action(&#39;template_redirect&#39;, &#39;rest_output_link_header&#39;, 11, 0);
 </span></span></code></pre></div><p>Ganz deaktivieren solltest du die API allerdings nicht, da sie vor allem auch für die reibungslose Backend-Funktionalität wichtig ist. Was du aber machen kannst, ist die REST-API 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://developer.wordpress.org/rest-api/frequently-asked-questions/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">nur nach Anmeldung zulassen:</a>
-
-
-</p>
+<a href="https://developer.wordpress.org/rest-api/frequently-asked-questions/" target="_blank" rel="noopener noreferrer">nur nach Anmeldung zulassen:</a></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln"> 1</span><span class="cl">add_filter(&#39;rest_authentication_errors&#39;, &#39;rest_api_auth&#39;);
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl">
 </span></span><span class="line"><span class="ln"> 3</span><span class="cl">function rest_api_auth($result) {
@@ -590,32 +286,7 @@ Zunächst solltest du die Anzahl der Revisionen pro Beitrag eingrenzen. Dazu set
 </span></span><span class="line"><span class="ln">20</span><span class="cl">}
 </span></span></code></pre></div><h2 id="fazit">Fazit</h2>
 <p>Das war es erstmal. Wenn du jetzt noch das Gefühl hast, dass dein WordPress zu langsam ist, wirf mal einen Blick in die Entwickler-Konsole und schau nach, welche Ressourcen lange dauern oder ob du Anfragen doppelt absetzt. Es gibt vor allem auf Server-Seite, also unterhalb von WordPress, noch eine Menge Möglichkeiten. Einige davon habe ich in der 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/mehrere-virtuelle-server-mit-nginx-und-php-fpm-fur-wordpress-teil-1-3/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Artikel-Serie zum perfekten Web-Server-Setup aufgeführt</a>
-
-
-. Außerdem gibt es hier eine wirklich brilliante Artikel-Serie zum Thema Sicherheit, die du dir unbedingt lesen solltest. Hier werden unzählige wichtige Hinweise gegeben,</p>
+<a href="https://www.nickyreinert.de/mehrere-virtuelle-server-mit-nginx-und-php-fpm-fur-wordpress-teil-1-3/" target="_blank" rel="noopener noreferrer">Artikel-Serie zum perfekten Web-Server-Setup aufgeführt</a>. Außerdem gibt es hier eine wirklich brilliante Artikel-Serie zum Thema Sicherheit, die du dir unbedingt lesen solltest. Hier werden unzählige wichtige Hinweise gegeben,</p>
 <p>Zum Abschluss noch mal der Hinweis: Es handelt sich hierbei um mitunter tiefe Eingriffe in die <strong>WordPress-Mechanik</strong>. Solltest du in der Zukunft Probleme mit deiner Seite haben, nimm diese Änderungen Schritt für Schritt zurück. Arbeite mit einem Staging-System und nutze Backups. Bei Probleme und Inkompatiblitäten freue ich mich über sachdienliche Hinweise, die ich in den Artikel einbauen kann!</p>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Server Konfiguration</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>optimization_guide</dc:type></item><item><title>CSS über den HTTP-Header ausspielen</title><link>https://nickyreinert.de/2020/2020-06-04-css-ueber-den-http-header-ausspielen/</link><pubDate>Thu, 04 Jun 2020 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2020/2020-06-04-css-ueber-den-http-header-ausspielen/</guid><description>Jeder kennt das Problem: Man hat stundenlang an einem Stylesheet auf dem Staging-Server rumgebastelt, will es nun auf den Live-Server kopieren und die Änderung ist nicht sichtbar. Die Fehlersuche beginnt. Man prüft den Cache. Vom Browser. Vom Server. Ist man überhaupt auf dem richtigen Server? Hat …</description><content:encoded><![CDATA[<p>Jeder kennt das Problem: Man hat stundenlang an einem Stylesheet auf dem Staging-Server rumgebastelt, will es nun auf den Live-Server kopieren und die Änderung ist nicht sichtbar. Die Fehlersuche beginnt. Man prüft den Cache. Vom Browser. Vom Server. Ist man überhaupt auf dem richtigen Server? Hat der Upload geklappt? Und so weiter. Eric Meyer hat das ganze Dilemma 2009 treffend beschrieben und auch eine Lösung mitgeliefert, von der ich noch nicht gehört habe:</p>
 <p>Nutze doch einfach die HTTP-Header um deine Staging- und Live-Umgebung eindeutig voneinander zu unterscheiden. Der Link-Parameter im HTTP-Header nämlich auch die Angabe von Style-Sheet-Dateien. Und das sieht dann so aus:</p>
@@ -717,32 +388,7 @@ Die folgenden Diagramme zeigen noch mal die Zusammensetzung der Anfrage:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="ln">1</span><span class="cl"><span class="n">chdir</span> <span class="o">=</span> <span class="o">/</span>
 </span></span><span class="line"><span class="ln">2</span><span class="cl"><span class="n">chroot</span> <span class="o">=</span> <span class="o">/</span><span class="k">var</span><span class="o">/</span><span class="n">nginx</span><span class="o">/</span><span class="n">example1</span>
 </span></span></code></pre></div><p>Weiter geht es mit der Konfiguration der PHP-Prozesse. Mit <strong>pm=dynamic</strong> legen wir fest, dass der Prozess-Manager prozesse dynamisch starten kann. Mit <strong>pm=static</strong> startest du immer eine feste Anzahl von Prozessen. (Bei Servern mit hoher Last kann das durchaus Sinn machen, 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://haydenjames.io/php-fpm-tuning-using-pm-static-max-performance/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">wie hier beschrieben wird</a>
-
-
-). Bei einer kleineren Seite reicht <strong>pm=ondemand</strong> völlig aus. Wir erinnern uns: Die Prozesse dienen als Interpretor für unsere PHP-Scripte. Ein Prozess bearbeitet eine Anfrage. Wenn du mehr Traffic erwartest, solltest du diese Werte also erhöhen.</p>
+<a href="https://haydenjames.io/php-fpm-tuning-using-pm-static-max-performance/" target="_blank" rel="noopener noreferrer">wie hier beschrieben wird</a>). Bei einer kleineren Seite reicht <strong>pm=ondemand</strong> völlig aus. Wir erinnern uns: Die Prozesse dienen als Interpretor für unsere PHP-Scripte. Ein Prozess bearbeitet eine Anfrage. Wenn du mehr Traffic erwartest, solltest du diese Werte also erhöhen.</p>
 <p><strong>max_children</strong> gibt die Obergrenze dafür fest. <strong>start_servers=1</strong> besagt, dass mindestens 1 Prozess sofort gestartet wird. Mit <strong>min_spare_servers</strong> legst du fest, wieviele Prozesse mindestens &ldquo;vorrätig&rdquo; sind, <strong>max_spare_servers</strong> legt dafür die Obergrenze fest. Wie viele Prozesse du maximale starten solltest, errechnest du ganz einfach folgender maßen:</p>
 <p>Rufe den folgenden Code auf um den Speicherverbrauch deines PHP-Services zu erhalten:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">ps --no-headers -o &#34;rss,cmd&#34; -C php-fpm7.3 | awk &#39;{ sum+=$1 } END { printf (&#34;%d%s\n&#34;, sum/NR/1024,&#34;Mb&#34;) }&#39;
@@ -756,32 +402,7 @@ Die folgenden Diagramme zeigen noch mal die Zusammensetzung der Anfrage:</p>
 </span></span><span class="line"><span class="ln">5</span><span class="cl">pm.max_spare_servers = 200
 </span></span></code></pre></div><p>Wenn dein Server relativ klein ist, solltest du den <strong>On-Demand-Modus</strong> nutzen. Hier wird ein Prozess nur dann gestartet, wenn der Bedarf da ist. Das spart Speicher und ist in der Regel auch nicht merkbar langsamer.</p>
 <p>Der Parameter <strong>catch_workers_output</strong> steuert die Ausgabe des PHP-Prozesses. Wie alle Log-Einstellungen, kann 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://twitter.com/leofeyer/status/486862436948250624?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">dieser erhebliche Auswirkungen auf die Performance haben</a>
-
-
-. Falls du also noch ein paar Millisekunden mehr herausholen willst, setze diesen Wert auf <strong>no</strong>.</p>
+<a href="https://twitter.com/leofeyer/status/486862436948250624" target="_blank" rel="noopener noreferrer">dieser erhebliche Auswirkungen auf die Performance haben</a>. Falls du also noch ein paar Millisekunden mehr herausholen willst, setze diesen Wert auf <strong>no</strong>.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">catch_workers_output = yes
 </span></span></code></pre></div><p>Die folgenden Einstellungen werden eigentlich in der php.ini vorgenommen. Ich will sie hier aber auf Server-Ebene definieren, da die virtuellen Server ja durchaus unterschiedliche Ansprüche haben.</p>
 <h3 id="sessions-cookies-und-referrer">Sessions, Cookies und Referrer</h3>
@@ -809,32 +430,7 @@ Die Einstellungen zum Log werde ich nicht weiter erläuter, da sie wie so oft se
 <img src="https://nickyreinert.de/2019/2019-10-02-mehrere-virtuelle-server-mit-nginx-und-php-fpm-fuer-wordpress-teil-3-3/images/zusammenfassung-700x394.png" alt=""><p>Grobe schematische Übersicht des Setups für mehrere virtuelle Server mit nginx und PHP-FPM</p>
 <h2 id="nachtrag">Nachtrag</h2>
 <p>Wenn du noch ein paar zusätzliche Informatioen benötigst, sei dir der ähnlich ausgerichtete Artikel auf 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://binary-butterfly.de/artikel/das-perfekte-php-wordpress-setup/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">binary-butterfly.de</a>
-
-
- empfohlen. Die Einstellungen für nginx und PHP unterscheiden sich kaum, dafür erfährst du dort auch, wie du zusätzlich mehrere SSH-Nutzer mit ins Boot holen kannst.</p>
+<a href="https://binary-butterfly.de/artikel/das-perfekte-php-wordpress-setup/" target="_blank" rel="noopener noreferrer">binary-butterfly.de</a> empfohlen. Die Einstellungen für nginx und PHP unterscheiden sich kaum, dafür erfährst du dort auch, wie du zusätzlich mehrere SSH-Nutzer mit ins Boot holen kannst.</p>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Server Konfiguration</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item><item><title>SSL-Verifizierung mit PHP schlägt fehlt (Fehler 14090086)</title><link>https://nickyreinert.de/2017/2017-10-14-ssl-verifizierung-mit-php-schlaegt-fehlt-fehler-14090086/</link><pubDate>Sat, 14 Oct 2017 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2017/2017-10-14-ssl-verifizierung-mit-php-schlaegt-fehlt-fehler-14090086/</guid><description>Wenn dich PHP mit dieser Fehlermeldung (oder einer ähnlichen Fehlernummer) begrüßt, dann liegt es wohl daran, dass beim Abruf einer SSL-Ressource die Identität nicht verifiziert werden konnte. Und das ist auch gut so, denn der Sinn von SSL ist ja das Herstellen einer gesicherten Verbindung.
 So sieht …</description><content:encoded><![CDATA[<p>Wenn dich PHP mit dieser Fehlermeldung (oder einer ähnlichen Fehlernummer) begrüßt, dann liegt es wohl daran, dass beim Abruf einer SSL-Ressource die Identität nicht verifiziert werden konnte. Und das ist auch gut so, denn der Sinn von SSL ist ja das Herstellen einer gesicherten Verbindung.<br>
 So sieht die Fehlermeldung bei Verwendung von <em>file_get_contents();</em> aus. Aber auch andere Funktionen, mit denen man auf externe Ressourcen verweisen kann, werfen diesen Fehler, wie z.B. <em>imagecreatefrompng();</em>.</p>
@@ -847,61 +443,11 @@ on line 50</p>
 Failed to enable crypto in /website/script.php<br>
 on line 50</p>
 <p>Warning: file_get_contents(
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/foobar.json?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de/foobar.json</a>
-
-
-):
+<a href="https://www.nickyreinert.de/foobar.json" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de/foobar.json</a>):
 failed to open stream: operation failed in /website/script.php<br>
 on line 50</p>
 <p>Die Erklärung ist simpel: PHP kennt den Aussteller des Zertifikates für 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de</a>
-
-
- nicht und verweigert aus Sicherheitsgründen den Aufbau einer Verbindung. Die Ursachen hingegen können vielfältig sein, oft ist der Aussteller des Zertifikats z.B. nicht bekannt. Wir müssen also entweder dafür sorgen, dass PHP dem Aussteller vertraut oder festlegen, dass PHP die Zertifikate gar nicht erst prüft.</p>
+<a href="https://www.nickyreinert.de" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de</a> nicht und verweigert aus Sicherheitsgründen den Aufbau einer Verbindung. Die Ursachen hingegen können vielfältig sein, oft ist der Aussteller des Zertifikats z.B. nicht bekannt. Wir müssen also entweder dafür sorgen, dass PHP dem Aussteller vertraut oder festlegen, dass PHP die Zertifikate gar nicht erst prüft.</p>
 <h2 id="verifizierung-des-ssl-hosts-unterdrücken">Verifizierung des SSL Hosts unterdrücken</h2>
 <p>Das ist die quick&rsquo;n&rsquo;dirty Lösung. Zumindest <em>file_get_contents()</em>; kann mit Parametern gefüttert werden, die Verifizierung der Ressource unterdrücken:</p>
 <p>$stream = stream_context_create(array(    
@@ -915,118 +461,18 @@ $stream = stream_context_create(array(
 <p>Wer auf eine eigene Ressource zurückgreift, z.B. im lokalen Netz oder zu Testzwecken, kann damit leben. Aus Sicherheitsgründen ist die Lösung allerdings nicht zu empfehlen. Außerdem erlaubt nicht jede Funktion die Angabe eines Stream-Contextes, wie z.B. <em>imagecreatefromjpeg();</em></p>
 <h2 id="die-zertifikatskette-manuell-einrichten">Die Zertifikatskette manuell einrichten</h2>
 <p>Man kommt also nicht darum, die saubere Lösung zu nutzen. Dazu muss man wissen, dass es in den allermeisten Fällen nicht nur um das eine Zertifikat geht, sondern um die gesamte Zertifikatskette. Diese beinhaltet auch die Zertifikate der Stellen, die dem infragekommenden Server, also 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de</a>
-
-
-, das Zertifikat ausgestellt haben. Wenn PHP diese Stellen nicht kennt, geht es auch davon aus, dass die von dort ausgestellten Zertifikate nicht gültig sind.</p>
+<a href="https://www.nickyreinert.de" target="_blank" rel="noopener noreferrer">https://www.nickyreinert.de</a>, das Zertifikat ausgestellt haben. Wenn PHP diese Stellen nicht kennt, geht es auch davon aus, dass die von dort ausgestellten Zertifikate nicht gültig sind.</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/1561/ssl-zertifikats-kette.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2017/2017-10-14-ssl-verifizierung-mit-php-schlaegt-fehlt-fehler-14090086/images/ssl-zertifikats-kette-300x219.png" alt=" SSL Zertifikats-Kette mit den Intermediate Zertifikaten"></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/1561/ssl-zertifikats-kette.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2017/2017-10-14-ssl-verifizierung-mit-php-schlaegt-fehlt-fehler-14090086/images/ssl-zertifikats-kette-300x219.png" alt=" SSL Zertifikats-Kette mit den Intermediate Zertifikaten"></a></p>
 <p>SSL Zertifikats-Kette mit den Intermediate Zertifikaten</p>
 <p>Um die Zertifikatskette zu erhalten, kannst du einen Service wie 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://whatsmychaincert.com/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://whatsmychaincert.com/</a>
-
-
- nutzen. Dieser liefert dir eine Datei mit der  kompletten Zertifikatskette. Oder du machst dich selber auf die Suche. Jedes Zertfikat enthält den Namen des Ausstellers bzw. den Typ des Zertifikats. Damit lassen sich die notwendigen Zwischenzertifkate auch manuell zusammenstellen.</p>
+<a href="https://whatsmychaincert.com/" target="_blank" rel="noopener noreferrer">https://whatsmychaincert.com/</a> nutzen. Dieser liefert dir eine Datei mit der  kompletten Zertifikatskette. Oder du machst dich selber auf die Suche. Jedes Zertfikat enthält den Namen des Ausstellers bzw. den Typ des Zertifikats. Damit lassen sich die notwendigen Zwischenzertifkate auch manuell zusammenstellen.</p>
 <h2 id="php-die-zertifikatskette-mitteilen">PHP die Zertifikatskette mitteilen</h2>
 <p>Die Datei mit der Zertifikatskette gehört nun, oh Wunder, an einen Ort, den PHP erreichen kann. Dann musst du PHP noch mitteilen, dass es auch diese Zertifikatskette berücksichtigen soll. Auch das passiert über den Stream-Context, den ich oben schon angesprochen habe. Doch diesmal erlauben wir PHP, den SSL-Host zu verfizieren und verweisen auf die Zertifikatskette, die wir oben erstellt haben:</p>
 <p>$stream = stream_context_create(array(
 &ldquo;ssl&rdquo;=&gt;array(    
 &ldquo;cafile&rdquo; =&gt; &ldquo;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de.pem?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.nickyreinert.de.pem</a>
-
-
-&rdquo;,    
+<a href="https://www.nickyreinert.de.pem" target="_blank" rel="noopener noreferrer">www.nickyreinert.de.pem</a>&rdquo;,    
 &ldquo;verify_peer&rdquo;=&gt; true,    
 &ldquo;verify_peer_name&rdquo;=&gt; true, ),&lsquo;http&rsquo; =&gt; array(    
 &rsquo;timeout&rsquo; =&gt; $this-&gt;configUrlTimeOut     ) )
@@ -1068,32 +514,7 @@ GnuTLS …</description><content:encoded><![CDATA[<p>Das Einrichten eines <stron
 <h3 id="problem-1-ungültiges-server-zertifikat">Problem 1: Ungültiges Server-Zertifikat</h3>
 <p>Die Ursache des ersten Problems ist der Assistent, mit dem man im IIS das Server-Zertifikat erstellt. Auf den Punkt gebracht, nutzt dieser ein paar falsche Parameter. Aus diesem Grund muss das Zertifikat per Hand in der <strong>PowerShell</strong> erstellt werden. Wichtig: In der normalen Konsole funktioniert das nicht.</p>
 <p>Lösung: Laut einem Beitrag in den 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://forums.iis.net/t/1234970.aspx?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">IIS-Foren</a>
-
-
- kannst du das Zertifikat mit PowerShell generieren:</p>
+<a href="https://forums.iis.net/t/1234970.aspx" target="_blank" rel="noopener noreferrer">IIS-Foren</a> kannst du das Zertifikat mit PowerShell generieren:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">New-SelfSignedCertificate</span> <span class="n">-CertStoreLocation</span> <span class="n">cert</span><span class="err">:</span><span class="p">\</span><span class="n">LocalMachine</span><span class="p">\</span><span class="n">My</span> <span class="n">-dnsname</span> <span class="n">ftp</span><span class="p">.</span><span class="py">example</span><span class="p">.</span><span class="py">com</span>
 </span></span></code></pre></div><p>Ersetze <code>ftp.example.com</code> durch den Hostnamen deines Servers.</p>
 <p>Du erhältst einen Fingerabdruck (Fingerprint). Kopiere diesen und setze ein Passwort für den privaten Schlüssel:</p>
@@ -1119,85 +540,10 @@ GnuTLS …</description><content:encoded><![CDATA[<p>Das Einrichten eines <stron
 <p><strong>Weitere Ressourcen:</strong></p>
 <ul>
 <li>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.visualsvn.com/support/topic/00056/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">VisualSVN: Zertifikate korrekt zuweisen</a>
-
-
-</li>
+<a href="https://www.visualsvn.com/support/topic/00056/" target="_blank" rel="noopener noreferrer">VisualSVN: Zertifikate korrekt zuweisen</a></li>
 <li>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://grantcurell.com/2013/12/31/failed-to-retrieve-directory-listing-filezilla-connecting-to-iis-behind-nat/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">FileZilla und IIS hinter NAT</a>
-
-
-</li>
+<a href="http://grantcurell.com/2013/12/31/failed-to-retrieve-directory-listing-filezilla-connecting-to-iis-behind-nat/" target="_blank" rel="noopener noreferrer">FileZilla und IIS hinter NAT</a></li>
 <li>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://ekiwi-blog.de/?p=3465&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Ekiwi-Blog: Troubleshooting</a>
-
-
-</li>
+<a href="http://ekiwi-blog.de/?p=3465" target="_blank" rel="noopener noreferrer">Ekiwi-Blog: Troubleshooting</a></li>
 </ul>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/sftp-iis-setup.jpg" type="image/jpeg"><media:title>Server Konfiguration</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>troubleshooting_guide</dc:type></item></channel></rss>

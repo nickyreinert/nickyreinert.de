@@ -13,62 +13,12 @@
 <p>Ich nutze <strong>Obsidian</strong> als Wissensspeicher. Vorteil: <strong>Markdown</strong>-Dateien lassen sich ohne spezielles Zubehör von überall aus bearbeiten, über <strong>Frontmatter</strong> kannst du bequem Metadaten pflegen.</p>
 <p>Die Synchronisierung läuft über die Erweiterung &ldquo;<strong>Remotely Save</strong>&rdquo; (alternativ wäre auch eine Kombination aus <strong>Tailscale</strong> und <strong>CouchDB</strong> denkbar, das ist aber etwas instabiler und öffnet mit Tailscale das NAS in das Internet - wenn auch &ldquo;nur&rdquo; als VPN. Also nutze ich einfach die vorhandene <strong>OneDrive</strong>-Infrastruktur Mit CouchDB verliere ich außerdem den Markdown-Vorteil.)</p>
 <p>Auf dem NAS nutze ich den 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/abraunegg/onedrive?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">OneDrive-client von abraunegg</a>
-
-
-. Der läuft zuverlässig im Hintergrund.</p>
+<a href="https://github.com/abraunegg/onedrive" target="_blank" rel="noopener noreferrer">OneDrive-client von abraunegg</a>. Der läuft zuverlässig im Hintergrund.</p>
 <p>Damit steht der <strong>Wissenspeicher</strong> und ist überall verfügbar: Smartphone &lt;-&gt; PC oder MacBook &lt;-&gt; NAS.</p>
 <h2 id="die-ki">Die KI</h2>
 <p><strong>Claude</strong> läuft als CLI-App und <strong>systemd</strong>-Service auf dem NAS. Das ist ein bisschen kompliziert, weil die CLI-App interaktiv ist und auf deine Eingaben wartet, selbst wenn diese über einen Channel wie <strong>Telegram</strong> oder <strong>Slack</strong> kommen. Wir nutzen <code>tmux</code> um das zu umgehen (Wenn noch nicht vorhanden, dann mit <code>sudo apt update &amp;&amp; sudo apt install tmux -y</code>) installieren.</p>
 <p>Bevor wir loslegen, muss die Verbindung mit deinem Channel, wie Telegram, Slack oder Discord, stehen. Wie das funktioniert, 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://nickyreinert.de/2026/2026-03-28-claude-channels/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">habe ich hier beschrieben</a>
-
-
-. Achte darau, das System schon in dem Ordner einzurichten, der auch deinen Obsidian-Wissensspeicher enthält, damit die Berechtigungen für den Zugriff auf die Dateien stimmen.</p>
+<a href="https://nickyreinert.de/2026/2026-03-28-claude-channels/" target="_blank" rel="noopener noreferrer">habe ich hier beschrieben</a>. Achte darau, das System schon in dem Ordner einzurichten, der auch deinen Obsidian-Wissensspeicher enthält, damit die Berechtigungen für den Zugriff auf die Dateien stimmen.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo nano /etc/systemd/system/claude-telegram.service
 </span></span></code></pre></div><p>Und jetzt sagen wir dem Service, dass er Claude&rsquo;s <strong>Haiku</strong> in dem <strong>Obsidian-Verzeichnis</strong> starten soll. Die Executable von Claude findest du über <code>which claude</code> heraus. Wichtig ist hier, Claude den Zugriff auf <strong>Bun</strong> zu ermöglichen, da darüber der MCP-Server läuft.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="k">[Unit]</span>
@@ -136,32 +86,7 @@
 <h2 id="google-kalender">Google Kalender</h2>
 <p>…und auch das werde ich im Detail nicht weiter ausführen. Denn Claude kann dir hier nicht nur den Python-Wrapper bauen sondern auch den Skill erstellen. Es geht hier also nur um die Architektur. Die Programmierung - willkommen in 2026 - übernimmt die KI und Claude kann das eigentlich ganz gut.</p>
 <p>Du benötigst dafür nur einen OAuth-Zugang zur Calendar-API und das bekommst du hier: 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://console.cloud.google.com/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://console.cloud.google.com/</a>
-
-
-</p>
+<a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">https://console.cloud.google.com/</a></p>
 <ol>
 <li>Projekt erstellen</li>
 <li>Calendar-API aktivieren: APIs &amp; Dienste -&gt; Bibliothek -&gt; Calendar API -&gt; Aktivieren</li>

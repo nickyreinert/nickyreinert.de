@@ -1,58 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Webserver-Konfiguration auf Nicky Reinert</title><link>https://nickyreinert.de/topics/webserver-konfiguration/</link><description>Blog &amp; Projekte von Nicky Reinert (Institut für digitale Herausforderungen): Webentwicklung &amp; Software Development, KI, SEO &amp; Analytics, Hosting &amp; DevOps, WordPress &amp; Hugo, Tools &amp; Projekte, Datenschutz und digitale Kultur</description><generator>Hugo 0.167.0</generator><language>de</language><managingEditor>Nicky Reinert</managingEditor><webMaster>Nicky Reinert</webMaster><copyright/><lastBuildDate>Wed, 28 Nov 2018 00:00:00 +0000</lastBuildDate><atom:link href="https://nickyreinert.de/topics/webserver-konfiguration/index.xml" rel="self" type="application/rss+xml"/><item><title>Zugriff nicht loggen, wenn ein bestimmter HTTP-Request-Header gesetzt ist</title><link>https://nickyreinert.de/2018/2018-11-28-zugriff-nicht-loggen-wenn-ein-bestimmter-http-request-header-gesetzt-ist/</link><pubDate>Wed, 28 Nov 2018 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2018/2018-11-28-zugriff-nicht-loggen-wenn-ein-bestimmter-http-request-header-gesetzt-ist/</guid><description>OK, ich tu mich etwas schwer, das folgende in einen Titel zu gießen, der nicht länger ist, als die eigentlich Anleitung. Wenn du an deiner Webseite arbeitest, möchtest du vielleicht vermeiden, dass deine Aufrufe mit deinem Browser im Log-File von nginx landen. Dafür gibt es eine Menge Möglichkeiten, …</description><content:encoded><![CDATA[<p>OK, ich tu mich etwas schwer, das folgende in einen Titel zu gießen, der nicht länger ist, als die eigentlich Anleitung. Wenn du an deiner Webseite arbeitest, möchtest du vielleicht vermeiden, dass deine Aufrufe mit deinem Browser im Log-File von <strong>nginx</strong> landen. Dafür gibt es eine Menge Möglichkeiten, ich mag die folgende aber besonders.</p>
 <p>Zuerst benötigst du dafür ein Plugin, um den <strong>HTTP-Request-Header</strong> zu modifizieren. Ich nutze dafür 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://addons.mozilla.org/en-US/firefox/addon/modheader-firefox/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">ModHeader für Firefox,</a>
-
-
- für Chrome gibt es ähnliche Plugins. Dort legst du einen benutzerdefinierten Header an, dem du z.B. &ldquo;true&rdquo; als Wert zuweist. Bei diesem Plugin kannst du außerdem festlegen, dass der Header nur auf einer bestimmten Seite hinzugefügt wird.</p>
+<a href="https://addons.mozilla.org/en-US/firefox/addon/modheader-firefox/" target="_blank" rel="noopener noreferrer">ModHeader für Firefox,</a> für Chrome gibt es ähnliche Plugins. Dort legst du einen benutzerdefinierten Header an, dem du z.B. &ldquo;true&rdquo; als Wert zuweist. Bei diesem Plugin kannst du außerdem festlegen, dass der Header nur auf einer bestimmten Seite hinzugefügt wird.</p>
 <p>[caption id=&ldquo;attachment_2395&rdquo; align=&ldquo;aligncenter&rdquo; width=&ldquo;300&rdquo;]
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/zugriff-nicht-loggen-wenn-ein-bestimmter-request-header-gesetzt-ist/modHeader.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-11-28-zugriff-nicht-loggen-wenn-ein-bestimmter-http-request-header-gesetzt-ist/images/modHeader-300x163.png" alt="ModHeader Firefox Plugin"></a>
-
-
- ModHeader Firefox Plugin[/caption]</p>
+<a href="https://www.nickyreinert.de/files/zugriff-nicht-loggen-wenn-ein-bestimmter-request-header-gesetzt-ist/modHeader.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-11-28-zugriff-nicht-loggen-wenn-ein-bestimmter-http-request-header-gesetzt-ist/images/modHeader-300x163.png" alt="ModHeader Firefox Plugin"></a> ModHeader Firefox Plugin[/caption]</p>
 <p>Als nächstes definierst du in deiner nginx-Config eine Regel, die diesen Header ausliest:</p>
 <p>map $http_ignoreMe $log_this {</p>
 <pre><code>~true 0;
@@ -70,88 +20,13 @@ default 1;
 <p>Zwei Arten von eingehendem Traffic kann man grundsätzlich unterscheiden: Erstens gibt es den Traffic, der von einer Suchmaschine (<strong>organischer Traffic</strong>) kommt. Die Suchmaschine nutzt dafür einen Index, der sich aber nach bestimmten Regeln aktualisiert. Daneben gibt es Traffic über <strong>Backlinks</strong> von externen Seiten, die keine Suchmaschinen sind. Diese Backlinks sind natürlich auch veränderbar, aber, wenn man es so nennen will, redaktionell gepflegt. Streng genommen könnte man natürlich noch anderen Traffic unterscheiden, wie z. B. den aus der Suchmaschinen-Werbung (<strong>SEA</strong>). Doch da dieser Teil der eigenen Online-Marketing-Kampagne ist, versteht es sich von selbst, dass die Links dort ordentlich gepflegt werden müssen.</p>
 <h2 id="wann-benötige-ich-eine-weiterleitung">Wann benötige ich eine Weiterleitung?</h2>
 <p>Die Suchmaschinen lassen sich eigentlich relativ unkompliziert mit einer aktuellen Sitemap befriedigen, die ja als aktuelles Verzeichnis der eigenen Seite dient. Google bietet in der Search Console sogar an, die Seite 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.google.com/webmasters/tools/home?hl=de&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">neu zu indizieren</a>
-
-
-.</p>
+<a href="https://www.google.com/webmasters/tools/home?hl=de" target="_blank" rel="noopener noreferrer">neu zu indizieren</a>.</p>
 <p>Doch was ist mit den anderen Suchmaschinen und vor allem all den wertvollen Backlinks, die nicht mehr gültig sind? Nicht jeder eingehende Link lässt sich so einfach aktualisieren und führt im ungünstigen Fall zum HTTP-Fehlercode <strong>404 &ldquo;not found&rdquo;</strong>. Dieser sollte aus SEO-Sicht unbedingt vermieden werden – mit eben jenen erwähnten Weiterleitungen.</p>
 <p>Um diese zu implementieren, gibt es freilich mehrere Möglichkeiten. Zunächst sollte man prüfen, welche Backlinks auf die eigene Seite überhaupt existieren. Je nachdem, wie viele Backlinks es gibt und wie die URL-Struktur der eigenen Seite beschaffen ist, bieten sich andere Möglichkeiten an. Man unterscheidet übrigens zwischen der <strong>temporären</strong> (HTTP-Statuscode <strong>302</strong>) und der <strong>permanenten Weiterleitung</strong> (HTTP-Statuscode <strong>301</strong>). Die temporäre Weiterleitung kommt für unseren Fall nicht unbedingt infrage, da wir ja einen Umzug vor uns haben.</p>
 <h2 id="weiterleitung-per-header-in-einer-php-datei">Weiterleitung per <code>header()</code> in einer PHP-Datei</h2>
 <p>Eine ziemlich pragmatische und wenngleich effektive Methode ist es, die alte Ordner-Struktur per Hand nachzubilden und entsprechend PHP-Dateien anzulegen, die jeweils eine <strong>301-Weiterleitung</strong> auf die neue URL enthalten (&quot;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://php.net/manual/de/function.header.php?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">header()</a>
-
-
-&quot;). Das kann man machen, wird bei größeren Systemen aber sehr schnell sehr aufwendig. Die PHP-Datei sollte unter dem Namen <code>index.php</code> in den jeweiligen Ordnern abgelegt werden und folgenden Code enthalten. Es folgt ein Beispiel für eine PHP-Datei, die unter <em>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/altes-ziel/index.php?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.deine-seite.de/altes-ziel/index.php</a>
-
-
-</em> abgelegt ist. Diese enthält folgenden Code:</p>
+<a href="http://php.net/manual/de/function.header.php" target="_blank" rel="noopener noreferrer">header()</a>&quot;). Das kann man machen, wird bei größeren Systemen aber sehr schnell sehr aufwendig. Die PHP-Datei sollte unter dem Namen <code>index.php</code> in den jeweiligen Ordnern abgelegt werden und folgenden Code enthalten. Es folgt ein Beispiel für eine PHP-Datei, die unter <em>
+<a href="https://www.deine-seite.de/altes-ziel/index.php" target="_blank" rel="noopener noreferrer">https://www.deine-seite.de/altes-ziel/index.php</a></em> abgelegt ist. Diese enthält folgenden Code:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
 </span></span><span class="line"><span class="ln">2</span><span class="cl">   <span class="nx">header</span><span class="p">(</span><span class="s2">&#34;Location:https://www.deine-seite.de/neues-ziel/&#34;</span><span class="p">,</span> <span class="k">true</span><span class="p">,</span> <span class="mi">301</span><span class="p">);</span> 
 </span></span><span class="line"><span class="ln">3</span><span class="cl">   <span class="k">exit</span><span class="p">;</span>
@@ -162,32 +37,7 @@ default 1;
 <li>Das <code>exit</code> am Schluss sorgt dafür, dass das PHP-Skript am Ende auch wirklich abgeschlossen wird und dient hier nur als doppelter Boden.</li>
 </ul>
 <p>Ein schließendes <code>?&gt;</code> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://developer.sugarcrm.com/2011/05/06/why-we-dont-using-closing-php-tags/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">wird nicht benötigt</a>
-
-
-.</p>
+<a href="https://developer.sugarcrm.com/2011/05/06/why-we-dont-using-closing-php-tags/" target="_blank" rel="noopener noreferrer">wird nicht benötigt</a>.</p>
 <p>Das ist nicht nur mühsam, sondern auch nicht dynamisch. Die nächste Variante nutzt eine Weiterleitung mit <code>.htaccess</code>.</p>
 <h2 id="weiterleitung-per-htaccess">Weiterleitung per <code>.htaccess</code></h2>
 <p>In einer <code>.htaccess</code>-Datei gibt es erstmal zwei Möglichkeiten, eine Weiterleitung einzurichten. Nutzt man einen <strong>regulären Ausdruck</strong>, wird entsprechend jeder passende eingehende Traffic abgefangen und an die gewünschte Hauptseite weitergeleitet.</p>
@@ -195,59 +45,9 @@ default 1;
 <p>Hier zum Beispiel der Unterordner <code>foobar</code>, der als Suchparameter genutzt werden soll:</p>
 <ul>
 <li><strong>Alt:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.deine-seite.de/</a>
-
-
-<strong>foobar</strong></li>
+<a href="https://www.deine-seite.de/" target="_blank" rel="noopener noreferrer">www.deine-seite.de/</a><strong>foobar</strong></li>
 <li><strong>Neu:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/index.php?search=&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.deine-seite.de/index.php?search=</a>
-
-
-<strong>foobar</strong></li>
+<a href="https://www.deine-seite.de/index.php?search=" target="_blank" rel="noopener noreferrer">www.deine-seite.de/index.php?search=</a><strong>foobar</strong></li>
 </ul>
 <p>So sieht die dafür notwendige <code>.htaccess</code>-Datei aus:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-apache" data-lang="apache"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">RewriteEngine</span> <span class="k">On</span>
@@ -262,59 +62,9 @@ default 1;
 <p><strong>Beispiel:</strong></p>
 <ul>
 <li><strong>Alt:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.shop.de/foobar/hello_world.html?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.shop.de/foobar/hello_world.html</a>
-
-
-</li>
+<a href="https://www.shop.de/foobar/hello_world.html" target="_blank" rel="noopener noreferrer">www.shop.de/foobar/hello_world.html</a></li>
 <li><strong>Neu:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.shop.de/index.php?search=foobar%20hello_world&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.shop.de/index.php?search=foobar%20hello_world</a>
-
-
-</li>
+<a href="https://www.shop.de/index.php?search=foobar%20hello_world" target="_blank" rel="noopener noreferrer">www.shop.de/index.php?search=foobar%20hello_world</a></li>
 </ul>
 <p>Die <code>.htaccess</code>-Datei muss sich im Unterordner <code>/foobar</code> befinden, der auch physisch vorhanden sein muss. Man könnte die Weiterleitung auch im Root-Verzeichnis anlegen und bräuchte dann den Unterordner nicht. So vermeidet man aber unnötigen Overhead, da die Regel nicht bei den regulären Aufrufen aktiviert wird.</p>
 <figure>

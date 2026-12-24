@@ -1,200 +1,21 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Hashing auf Nicky Reinert</title><link>https://nickyreinert.de/en/topics/hashing/</link><description>Blog &amp; projects by Nicky Reinert (Institute for Digital Challenges): web development &amp; software development, SEO &amp; analytics, hosting &amp; DevOps, WordPress &amp; Hugo, tools &amp; projects, data protection &amp; digital culture — plus content on AI and autism &amp; society.</description><generator>Hugo 0.167.0</generator><language>en</language><managingEditor>Nicky Reinert</managingEditor><webMaster>Nicky Reinert</webMaster><copyright/><lastBuildDate>Sun, 06 Oct 2024 12:34:56 +0100</lastBuildDate><atom:link href="https://nickyreinert.de/en/topics/hashing/index.xml" rel="self" type="application/rss+xml"/><item><title>How does the SHA256 algorithm work…in detail? (part 2/2)</title><link>https://nickyreinert.de/en/2024/2024-10-06-sha256-part-2/</link><pubDate>Sun, 06 Oct 2024 12:34:56 +0100</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/en/2024/2024-10-06-sha256-part-2/</guid><description>SHA-256 (Secure Hash Algorithm) is the name of a “cryptographic hash function”. SHA-256 is part of an , with the same goal: to create a hash that is resistant to collisions, the calculation of which only works in one direction and has a fixed length. In the following article, I describe the steps …</description><content:encoded><![CDATA[<p>SHA-256 (Secure Hash Algorithm) is the name of a “cryptographic hash function”. 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://de.wikipedia.org/wiki/SHA-2?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">SHA-256 is part</a>
-
-
- 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://de.wikipedia.org/wiki/SHA-2?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">of</a>
-
-
- 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://de.wikipedia.org/wiki/SHA-2?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">an</a>
-
-
- , with the same goal: to create a hash that is resistant to collisions, the calculation of which only works in one direction and has a fixed length. In the following article, I describe the steps the algorithm takes to create a hash.</p>
+<a href="https://de.wikipedia.org/wiki/SHA-2" target="_blank" rel="noopener noreferrer">SHA-256 is part</a> 
+<a href="https://de.wikipedia.org/wiki/SHA-2" target="_blank" rel="noopener noreferrer">of</a> 
+<a href="https://de.wikipedia.org/wiki/SHA-2" target="_blank" rel="noopener noreferrer">an</a> , with the same goal: to create a hash that is resistant to collisions, the calculation of which only works in one direction and has a fixed length. In the following article, I describe the steps the algorithm takes to create a hash.</p>
 <p><em>In the first part we take care of the preparations,</em> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><em>in the second part</em></a>
-
-
- <em>it goes to the actual algorithm. The source code</em> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><em>is on Github</em></a>
-
-
-<em>.</em></p>
+<a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8" target="_blank" rel="noopener noreferrer"><em>in the second part</em></a> <em>it goes to the actual algorithm. The source code</em> 
+<a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5" target="_blank" rel="noopener noreferrer"><em>is on Github</em></a><em>.</em></p>
 <h2 id="what-will-you-learn">What will you learn?</h2>
 <p>In addition to creating a SHA-256, you will be familiar with the handling of binary numbers and binary arithmetic operations such as <strong>XOR</strong>, <strong>AND</strong>, etc. However, I assume that there is a basic understanding of binary numbers, the focus is on the algorithm. <strong>10</strong> should stand in your head either for the <strong>ten</strong> or one <strong>two</strong>. (Or also <strong>twelve</strong>, if you like the <strong>duo decimal system</strong>.)</p>
 <h2 id="foreword">Foreword</h2>
 <p>If you lower this to a maximum amateur description, the following happens with a crytological hash function: An output text of <strong>any</strong> length is processed in such a way that a result text (<em>the</em> <em>hash</em>) with the <strong>same</strong> length <strong>is always</strong> created. It is almost impossible to calculate the output text from the hash. In addition, you can almost certainly assume that each output text creates <strong>a different hash</strong>. If I change only one character, it affects the original text drastically. Such an algorithm is therefore predestined to be attached to texts, i.e. messages. This is why we also speak of a checksum.</p>
 <p>And that is the foundation of a technology that is making more and more talks in the recent past: the <strong>blockchain</strong>, the basis for cryptocurrencies such as <strong>Bitcoin</strong>. With the blockchain, and even that only amateurly broken down, the entries of the “cash book” are securely against manipulation, because the change of a historical value (e.g. booking process) would inevitably result in a drastic change in the checksums generated from it. To take the blockchain apologist out of the wind out of the sails, I quote Fefe, meaning: 
-
-
-
-
-
-  
-  
-
-  
-  
-    
-    
-    
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://ptrace.fefe.de/Blockchain/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous#46" target="_blank" rel="noopener noreferrer">It is also easier</a>
-
-
-. I use Bitcoin here only as a buzzword, for marketing reasons. :]</p>
+<a href="https://ptrace.fefe.de/Blockchain/#46" target="_blank" rel="noopener noreferrer">It is also easier</a>. I use Bitcoin here only as a buzzword, for marketing reasons. :]</p>
 <p>But to motivate you to read on, an important note:</p>
 <p>The algorithm is used to calculate the next records of the blockchain. Strictly speaking, a certain hash is setting, which is to be calculated (the notorious <em>mining</em>). The reward for the correct calculation is Bitcoins. The problem: This calculation is <strong>very,</strong> <strong>very complex</strong>, because as already written above: it only works in one direction. The <em>miners</em> therefore have to make unspeakable many calculations in order to calculate a target value. And the miner who carries out the calculation the fastest is also rewarded for it. So if you’re looking forward to optimizing the algorithm, you can get out big in the mining business. That sounds like a challenge, doesn’t it? ;)</p>
 <p><img src="https://nickyreinert.de/en/2024/2024-10-06-sha256-part-2/image.png" alt="alt text">
 Source: 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://peakd.com/german/-marcus0alameda/dagobert-gold-bitcoin-perfect?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://peakd.com/german/-marcus0alameda/dagobert-gold-bitcoin-perfect</a>
-
-
- assembly</p>
+<a href="https://peakd.com/german/-marcus0alameda/dagobert-gold-bitcoin-perfect" target="_blank" rel="noopener noreferrer">https://peakd.com/german/-marcus0alameda/dagobert-gold-bitcoin-perfect</a> assembly</p>
 <blockquote>
 <p><strong><em>Disclaimer</em></strong><em>: I have recreated the whole algorithm in Python. Python is certainly not the best option to calculate SHA-256 from performance view and dealing with binary or hexadecimal values is somewhat uncomfortable. Thanks to Jupyter, Python is most likely to describe a complex algorithm step-by-step.</em></p>
 </blockquote>
@@ -349,112 +170,12 @@ Source:
 </span></span></code></pre></div><p>By the way, the names have a meaning, which I later add.</p>
 <h2 id="epilog">Epilog</h2>
 <p>The preparations are thus completed and we can devote ourselves 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">to</a>
-
-
- the actual algorithm 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">in</a>
-
-
- the 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">second part</a>
-
-
-.</p>
-]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item><item><title>How does the SHA256 algorithm work…in detail? (part 2/2)</title><link>https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/</link><pubDate>Fri, 04 Oct 2024 12:34:56 +0100</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/</guid><description>Once you have successfully processed the first part , you are well prepared to learn in this part how the individual components or. Now functions together.
+<a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8" target="_blank" rel="noopener noreferrer">to</a> the actual algorithm 
+<a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8" target="_blank" rel="noopener noreferrer">in</a> the 
+<a href="https://medium.com/wie-funktioniert-der-sha256-algorithmus-im-detail-teil-2-2-6afcd85f43b8" target="_blank" rel="noopener noreferrer">second part</a>.</p>
+]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item><item><title>How does the SHA256 algorithm work…in detail? (part 2/2)</title><link>https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/</link><pubDate>Fri, 04 Oct 2024 12:34:56 +0100</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/</guid><description>Once you have successfully processed the first part, you are well prepared to learn in this part how the individual components or. Now functions together.
 Pre-certificate Before starting, I would like to clarify the connections again: We will immediately create a message (message), the length of …</description><content:encoded><![CDATA[<p>Once you have successfully processed 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/@nickyreinert/how-does-the-sha256-algorithm-in-detail-part-1-2-45154fab02d2?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">the first part</a>
-
-
-, you are well prepared to learn in this part how the individual components or. Now functions together.</p>
+<a href="https://medium.com/@nickyreinert/how-does-the-sha256-algorithm-in-detail-part-1-2-45154fab02d2" target="_blank" rel="noopener noreferrer">the first part</a>, you are well prepared to learn in this part how the individual components or. Now functions together.</p>
 <h2 id="pre-certificate">Pre-certificate</h2>
 <p>Before starting, I would like to clarify the connections again: We will immediately create a message (<strong>message</strong>), the length of which corresponds to a multiple of <strong>512</strong> bits; in the example, exactly <strong>512 bit</strong>. The message is broken down into <strong>message blocks</strong> that are exactly <strong>512 bit</strong> long. Each message block is in turn broken down into a <strong>message schedule</strong>, with <strong>16 words</strong> (Words) of <strong>32 bit</strong> length each. The length of the words must and will always be <strong>32</strong> bits! However, the message schedule is then extended to contain <strong>64 words</strong>. Its length then: <strong>2,048 bit</strong>. And graphically:</p>
 <img src="https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/image.png" alt="alt text"><p>Important connections</p>
@@ -493,32 +214,7 @@ Pre-certificate Before starting, I would like to clarify the connections again: 
 </span></span></code></pre></div><p>Grab a coffee, go fresh air to get another shake out the chair. Now it starts.</p>
 <img src="https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/image-3.png" alt="alt text"><h2 id="the-loop">The loop!</h2>
 <p>Since it is easier to explain the process without a loop, here is just a loop. You can still find the programmatic loop on 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><strong>Github</strong></a>
-
-
-.</p>
+<a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5" target="_blank" rel="noopener noreferrer"><strong>Github</strong></a>.</p>
 <img src="https://nickyreinert.de/en/2024/2024-10-04-sha256-part-1/image-4.png" alt="alt text"><p>Since our message is exactly 512 bit tall and we work without loop, we can go straight to the full: The laboriously glued message is now included in the so-called. Message Schedule disassembled: Speak in <strong>16 words</strong> with 32 bit length each.</p>
 <p>In the first run we take four words and make the following modifications:</p>
 <ul>
@@ -589,85 +285,10 @@ Pre-certificate Before starting, I would like to clarify the connections again: 
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">1101010000011100101101101100010101000100011101101100011111111110100111110110100111010100111011011110110110110111100100111001110110110110110111111101111111110111111111111110001001000100101101110110101110101110101101110101101110101101101110001110110111110101101101101101101101110110110110110110110101
 </span></span></code></pre></div><h2 id="epilog">Epilog</h2>
 <p>You can find a complete implementation, including a loop to process even large messages
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">, in this guest.</a>
-
-
-</p>
+<a href="https://gist.github.com/nickyreinert/00d631fe9a90108924b1df6e911c8cd5" target="_blank" rel="noopener noreferrer">, in this guest.</a></p>
 <p>Of course, Python is not suitable for optimizing the SHA-256 process, but it is around to understand the process and learn how to deal with elementary binary computing operation.</p>
 <p>If you want to understand the process in a more interactive 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.youtube.com/watch?v=f9EbD6iY9zI&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">way</a>
-
-
-, I would like to recommend 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.youtube.com/watch?v=f9EbD6iY9zI&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">this video</a>
-
-
-. There, the algorithm is reproduced in Ruby and the individual calculation steps are explained in more detail.</p>
+<a href="https://www.youtube.com/watch?v=f9EbD6iY9zI" target="_blank" rel="noopener noreferrer">way</a>, I would like to recommend 
+<a href="https://www.youtube.com/watch?v=f9EbD6iY9zI" target="_blank" rel="noopener noreferrer">this video</a>. There, the algorithm is reproduced in Ruby and the individual calculation steps are explained in more detail.</p>
 <p>And why is SHA-256 so important for cryptocurrencies mining now? In short: The hash validates the validity of the <em>cash book</em>. Mining is about calculating exactly a given target hash from a given message and a freely selectable addition. The algorithm therefore has to be mad attenuated. Since this is very complex, it takes time and will be rewarded accordingly.</p>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>tutorial</dc:type></item></channel></rss>

@@ -1,142 +1,17 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Functional Programming auf Nicky Reinert</title><link>https://nickyreinert.de/en/topics/functional-programming/</link><description>Blog &amp; projects by Nicky Reinert (Institute for Digital Challenges): web development &amp; software development, SEO &amp; analytics, hosting &amp; DevOps, WordPress &amp; Hugo, tools &amp; projects, data protection &amp; digital culture — plus content on AI and autism &amp; society.</description><generator>Hugo 0.167.0</generator><language>en</language><managingEditor>Nicky Reinert</managingEditor><webMaster>Nicky Reinert</webMaster><copyright/><lastBuildDate>Sun, 01 Dec 2024 12:34:56 +0200</lastBuildDate><atom:link href="https://nickyreinert.de/en/topics/functional-programming/index.xml" rel="self" type="application/rss+xml"/><item><title>Advent of Code - Day 1 - Differences and Products (F#)</title><link>https://nickyreinert.de/en/2024/2024-12-01-aoc-day-1/</link><pubDate>Sun, 01 Dec 2024 12:34:56 +0200</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/en/2024/2024-12-01-aoc-day-1/</guid><description>( task | solution )
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Functional Programming auf Nicky Reinert</title><link>https://nickyreinert.de/en/topics/functional-programming/</link><description>Blog &amp; projects by Nicky Reinert (Institute for Digital Challenges): web development &amp; software development, SEO &amp; analytics, hosting &amp; DevOps, WordPress &amp; Hugo, tools &amp; projects, data protection &amp; digital culture — plus content on AI and autism &amp; society.</description><generator>Hugo 0.167.0</generator><language>en</language><managingEditor>Nicky Reinert</managingEditor><webMaster>Nicky Reinert</webMaster><copyright/><lastBuildDate>Sun, 01 Dec 2024 12:34:56 +0200</lastBuildDate><atom:link href="https://nickyreinert.de/en/topics/functional-programming/index.xml" rel="self" type="application/rss+xml"/><item><title>Advent of Code - Day 1 - Differences and Products (F#)</title><link>https://nickyreinert.de/en/2024/2024-12-01-aoc-day-1/</link><pubDate>Sun, 01 Dec 2024 12:34:56 +0200</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/en/2024/2024-12-01-aoc-day-1/</guid><description>( task | solution)
 As the challenge at AoC is not about the syntax but the algorithm, I decided to try a different approach this year: a new language every day. I am probably not going to explain the code in detail, but I will point out characteristics of each particular language that I think are …</description><content:encoded><![CDATA[<p>(
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://adventofcode.com/2024/day/1/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">task</a>
-
-
- | 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/nickyreinert/aoc2024/tree/main/solutions/day1%20-%20f%23?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">solution</a>
-
-
-)</p>
+<a href="https://adventofcode.com/2024/day/1/" target="_blank" rel="noopener noreferrer">task</a> | 
+<a href="https://github.com/nickyreinert/aoc2024/tree/main/solutions/day1%20-%20f%23" target="_blank" rel="noopener noreferrer">solution</a>)</p>
 <p>As the challenge at 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://adventofcode.com/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">AoC</a>
-
-
- is not about the syntax but the algorithm, I decided to try a different approach this year: <strong>a new language every day</strong>. I am probably not going to explain the code in detail, but I will point out characteristics of each particular language that I think are worth mentioning. Let&rsquo;s see how far I get. Please don&rsquo;t take my judgement to serious.</p>
+<a href="https://adventofcode.com/" target="_blank" rel="noopener noreferrer">AoC</a> is not about the syntax but the algorithm, I decided to try a different approach this year: <strong>a new language every day</strong>. I am probably not going to explain the code in detail, but I will point out characteristics of each particular language that I think are worth mentioning. Let&rsquo;s see how far I get. Please don&rsquo;t take my judgement to serious.</p>
 <blockquote>
 <p>Disclaimer: Of course, I am using AI to get the actual syntax, but not for the algorithm itself. I usually use ClaudeAI for that, as I&rsquo;ve experienced the best results with the free version there.</p>
 </blockquote>
 <p>On the first day, I&rsquo;m starting with <code>F#</code> — the sister of <code>C#</code> — which focuses on functional programming.</p>
 <h2 id="setting-up-the-development-environment">Setting Up the Development Environment</h2>
 <p>First, I need to set up my development environment. Since I don’t want to pollute my system with tons of different interpreters, I prefer to work in Docker containers. Above all, this requires 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">the Dev Containers extension</a>
-
-
-. To make VS Code ready for F#, I also need 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://marketplace.visualstudio.com/items?itemName=Ionide.Ionide-fsharp&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">the Ionide extension</a>
-
-
-.</p>
+<a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers" target="_blank" rel="noopener noreferrer">the Dev Containers extension</a>. To make VS Code ready for F#, I also need 
+<a href="https://marketplace.visualstudio.com/items?itemName=Ionide.Ionide-fsharp" target="_blank" rel="noopener noreferrer">the Ionide extension</a>.</p>
 <p>Here is the Dockerfile for a containerized F# environment:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="ln"> 1</span><span class="cl"><span class="c1"># Use official .NET SDK image with F# support</span>
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl"><span class="n">FROM</span> <span class="n">mcr</span><span class="o">.</span><span class="n">microsoft</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">dotnet</span><span class="o">/</span><span class="n">sdk</span><span class="p">:</span><span class="mf">8.0</span>
@@ -198,58 +73,8 @@ As the challenge at AoC is not about the syntax but the algorithm, I decided to 
 </span></span></code></pre></div><p>Now, after building and running the container with <code>docker-compose build; docker-compose up -d</code>, I can connect to the container by either pressing <code>CMD+SHIFT+P</code> or using the small blue button on the bottom left, selecting the option &ldquo;<em>Connect to Dev Container.</em>&rdquo;</p>
 <h2 id="day-1---about-differences-and-products">Day 1 - About differences and products</h2>
 <p>(
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://adventofcode.com/2024/day/1?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">task</a>
-
-
- - 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/nickyreinert/aoc2024/blob/main/solutions/day1.fsx?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">solution</a>
-
-
-)</p>
+<a href="https://adventofcode.com/2024/day/1" target="_blank" rel="noopener noreferrer">task</a> - 
+<a href="https://github.com/nickyreinert/aoc2024/blob/main/solutions/day1.fsx" target="_blank" rel="noopener noreferrer">solution</a>)</p>
 <p>The first day consists of two simple tasks, so I won’t go into too much detail:</p>
 <ol>
 <li>Order two lists incrementally, then get the difference for each list item and sum all differences up.</li>

@@ -74,32 +74,7 @@ These days, most apps use a thing called …</description><content:encoded><![CD
 </ul>
 <h3 id="installing-and-running-the-monitoring-tool">Installing and running the monitoring tool</h3>
 <p>This is the easiest part. We use 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://mitmproxy.org/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">MITMProxy</a>
-
-
- to listen to the HTTP traffic coming from the device. We can use the <strong>Python&rsquo;ic</strong> way, if you prefer you may use <code>brew</code> or the installer form their website.</p>
+<a href="https://mitmproxy.org/" target="_blank" rel="noopener noreferrer">MITMProxy</a> to listen to the HTTP traffic coming from the device. We can use the <strong>Python&rsquo;ic</strong> way, if you prefer you may use <code>brew</code> or the installer form their website.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">pip install mitmproxy
 </span></span></code></pre></div><p>Done. Now run it and see what happens:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">mitmproxy --listen-port 8080
@@ -112,39 +87,8 @@ These days, most apps use a thing called …</description><content:encoded><![CD
 </p>
 <h2 id="installing-and-running-the-frida-server">Installing and running the Frida server</h2>
 <p>Now we will install the <em>Frida Server</em> on the device. 
-
-
-
-
-  <a href="https://nickyreinert.de/en/tags/android/frida.re">Frida</a>
-
- - in short - is a tooblxo for developers to debug or monitor apps. You can get the latest version 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/frida/frida/releases?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">from their GitHub repo</a>
-
-
-. Make sure to download the server package for Android and the correct chipset, like in my case <code>frida-server-17.2.14-android-x86_64.xz</code>. Extract its content which will get you a binary file that you push to the virtual android device:</p>
+<a href="https://nickyreinert.de/en/tags/android/frida.re">Frida</a> - in short - is a tooblxo for developers to debug or monitor apps. You can get the latest version 
+<a href="https://github.com/frida/frida/releases" target="_blank" rel="noopener noreferrer">from their GitHub repo</a>. Make sure to download the server package for Android and the correct chipset, like in my case <code>frida-server-17.2.14-android-x86_64.xz</code>. Extract its content which will get you a binary file that you push to the virtual android device:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">adb push frida-server-17.2.14-android-x86_64 /data/local/tmp/frida-server
 </span></span></code></pre></div><p>Make it executable:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">adb shell chmod <span class="m">755</span> /data/local/tmp/frida-server
@@ -166,32 +110,7 @@ These days, most apps use a thing called …</description><content:encoded><![CD
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">pip install frida-tools
 </span></span></code></pre></div><p>Not much to explain here. After you done, we need to find a script that we &ldquo;inject&rdquo;. This script will circumvent the certificate pinning of the app. There are many scripts out in the wild and you can even ask AI to write you one. I am using this one:</p>
 <p>`
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://gist.github.com/akabe1/5632cbc1cd49f0237cbd0a93bc8e4452%60%60?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://gist.github.com/akabe1/5632cbc1cd49f0237cbd0a93bc8e4452``</a>
-
-
-</p>
+<a href="https://gist.github.com/akabe1/5632cbc1cd49f0237cbd0a93bc8e4452%60%60" target="_blank" rel="noopener noreferrer">https://gist.github.com/akabe1/5632cbc1cd49f0237cbd0a93bc8e4452``</a></p>
 <p>Download it to a nicer name like <code>frida_multiple_unpinning.js</code>.</p>
 <p>Now we tell Frida on our host to run the app we installed earlier and inject th unpinnign script:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">frida -U -f com.Foobar.apk -l frida_multiple_unpinning.js

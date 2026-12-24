@@ -3,32 +3,7 @@
 <h3 id="vom-browser-zum-server">Vom Browser zum Server</h3>
 <p>Um die potentiellen Fehler zu erkennen und zu verstehen ist es sehr hilfreich, den <strong>groben Ablauf</strong> zu kennen: Was passiert, wenn du deine Domain in den Browser eingibst? Denn meistens steckt der Fehler im Detail und man hat nur vergessen, an einer Stelle die nötigen Anpassungen vorzunehmen. Was passiert also, wenn ein Benutzer deine Website im Browser aufruft? Ich habe das ganze einmal sehr laienhaft und stark reduziert in einer Grafik zusammengefasst. Wenn du weißt, worum es geht, überspringe diesen Absatz oder schlage danach einmal die Hände über dem Kopf zusammen.</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/aufruf-einer-website-vereinfacht.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/aufruf-einer-website-vereinfacht-300x132.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/aufruf-einer-website-vereinfacht.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/aufruf-einer-website-vereinfacht-300x132.png" alt=""></a></p>
 <p>Was passiert beim Aufruf einer Webseite im Browser</p>
 <p>Der Browser, oder vielmehr der Computer, muss die Adresse der Website zunächst in die sogenannte IP-Adresse übersetzen lassen - durch einen <strong>DNS-Server</strong>. Anhand der <strong>IP-Adresse</strong> findet der Browser dann den Weg zum eigentlich <strong>Webserver</strong>. Dieser muss dann  wissen, dass die Website bei ihm existiert und kann deshalb auch auf den entsprechenden <strong>Ordner</strong> im Dateisystem verweisen. Dort wird die <strong>Web-Anwendung</strong>, also z.B. <strong>Wordpress</strong>, ausgeführt. Hier erfolgen auch die Zugriffe auf die Datenbank. Die <em>index.php</em> ist der zentrale <strong>Einstiegspunkt</strong>, von dem aus noch viele andere, vornehmlich PHP-Dateien, eingebunden werden.</p>
 <h2 id="potentielle-fehlerquellen">Potentielle Fehlerquellen</h2>
@@ -41,64 +16,14 @@
 <p>In <strong>Firefox</strong> löschst du den DNS-Cache über die Datenschutz-Optionen in den Einstellung.</p>
 <p>In beiden Browsern gibt es übrigens die Möglichkeit, den Cache permanent zu deaktivieren. Dazu musst du die <strong>Entwicklerkonsole</strong> öffnen (ALT+F12 oder Alt+Apfel+I) und die Checkbox &ldquo;<em>Cache deaktivieren</em>&rdquo; aktivieren. Diese Funktion ist aber nur so lange aktiv, bis die Entwicklerkonsole wieder geschlossen wird:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/image-2.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-2-700x232.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/image-2.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-2-700x232.png" alt=""></a></p>
 <p>Außerdem legt auch dein <strong>Betriebssystem</strong> einen Cache an. In Windows wird dieser folgendermaßen geleert:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">ipconfig /flushdns
 </span></span></code></pre></div><p>Auch in Apples Betriebssystem OS X kann man den Cache per Hand leeren (ab 10.12 Sierra):</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">sudo killall -HUP mDNSResponder
 </span></span></code></pre></div><h3 id="dein-router-und-dein-internetanbieter">Dein Router und dein Internetanbieter</h3>
 <p>Bestimmte <strong>Router-Modelle</strong> und mit Sicherheit auch dein <strong>Internet-Anbieter</strong> (ISP) speichern ebenfalls die Kombination aus Domain Name und IP-Adresse. Den DNS-Cache des Routers kannst du ggf. leeren, indem du ihn neu startest. Den deines ISP kannst du mit Sicherheit nicht beeinflussen. Du kannst aber in den Netzwerkeinstellungen einen anderen <strong>DNS-Server</strong> einrichten, wie z.B. den von Google (8.8.8.8). Wenn dir das zu aufwendig ist, rufe die Seite über dein Handy auf, wenn es <strong>nicht mit deinem WLAN verbunden</strong> ist. Dann nutzt du den Internetzugang deines Handy-Anbieters, der vielleicht schon einen anderen DNS-Eintrag kennt. Jeder DNS-Eintrag ist übrigens für gewöhnlich mit einem sog. TTL versehen - einem Eintrag für das <strong>Time-To-Live.</strong> Dieser beträgt z.B. 24 Stunden und besagt, wie lange ein entsprechender Eintrag gültig ist. Willst du wissen, wie groß dieser Wert ist, hilft dir die 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://mxtoolbox.com/SuperTool.aspx?action=a%3awww.example.com&amp;run=toolpage&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">mxtoolbox</a>
-
-
- weiter.</p>
+<a href="https://mxtoolbox.com/SuperTool.aspx?action=a%3awww.example.com&amp;run=toolpage" target="_blank" rel="noopener noreferrer">mxtoolbox</a> weiter.</p>
 <h3 id="der-hoster">Der Hoster</h3>
 <p>Das ist der schwierigste Punkt, da es hier erstmal zwei Möglichkeiten gibt:</p>
 <p><strong>Grundsätzlich</strong> gilt: Damit ein Domain-Name auf (d)einen Web-Server zeigt, sind mindestens <strong>zwei Schritte</strong> nötig:</p>
@@ -113,206 +38,31 @@
 <li>Das <strong>Gesamtpaket</strong>: Dein Hoster stellt den Webspace und verwaltet deine Domain.</li>
 </ol>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/image-6.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-6-700x493.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/image-6.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-6-700x493.png" alt=""></a></p>
 <p>Hosting-Varianten im Vergleich</p>
 <p>Bei den Gesamt-Paketen wird das ganze Konstrukt wie gesagt sehr simpel zusammengefasst. Bei <strong>all-inkl.com</strong> erfolgt das z.B. über das KAS über den Menüpunkt <strong>Domains</strong>, wo der Ort im Dateisystem angegeben werden kann. Der Verweis zu einem anderen, fremden Webspace erfolgt über die Option &ldquo;Redirect&rdquo;. Dann wird diese Domain mit einem HTTP-Statuscode 301, 302 oder 307 an einen anderen Server weitergeleitet.</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/domain-ziel-bei-all-inkl.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/domain-ziel-bei-all-inkl-700x344.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/domain-ziel-bei-all-inkl.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/domain-ziel-bei-all-inkl-700x344.png" alt=""></a></p>
 <p>Domain-Ziel bei all-inkl.com einrichten</p>
 <p>Bei Strato ist das Formular etwas anders aufgebaut, hat aber natürlich die gleiche Funktion. Im Menü <strong>Domain / Domainverwaltung</strong> legst du fest, auf welchen Ordner deine Domain zeigen soll. Über die DNS-Einstellungen kannst du auch hier auf einen anderen Server zeigen lassen:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/image.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-281x300.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/image.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-281x300.png" alt=""></a></p>
 <p>Domain-Ziel bei Strato einrichten</p>
 <p>Wenn du Zugriff auf die <strong>Konsole</strong> hast (z.B. mit SSH), kannst du mit folgendem Befehl prüfen, ob der Server deine Domain überhaupt &ldquo;kennt&rdquo;:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">apache2ctl -S
 </span></span></code></pre></div><p>Die Ausgabe sollte in etwa folgenden Aufbau haben und mindestens deine Domain enthalten und auch auf den korrekten Ordner Grundsätzlich hilft auch hier erstmal die 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://mxtoolbox.com/SuperTool.aspx?action=a%3awww.example.com&amp;run=toolpage&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">mxtoolbox</a>
-
-
- weiter, um zu erkennen, ob der Eintrag schon existiert:</p>
+<a href="https://mxtoolbox.com/SuperTool.aspx?action=a%3awww.example.com&amp;run=toolpage" target="_blank" rel="noopener noreferrer">mxtoolbox</a> weiter, um zu erkennen, ob der Eintrag schon existiert:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/apachectl-ausgabe.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/apachectl-ausgabe-700x298.png" alt="Ausgabe von apachectl , Liste der virtuellen Hosts in Apache"></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/apachectl-ausgabe.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/apachectl-ausgabe-700x298.png" alt="Ausgabe von apachectl , Liste der virtuellen Hosts in Apache"></a></p>
 <h3 id="die-wordpress-konfiguration">Die Wordpress-Konfiguration</h3>
 <p>Und schließlich muss natürlich auch die Wordpress-Installation vollständig und korrekt eingerichtet und angepasst sein. Hier gibt es zwei Stellen, an denen der Domain-Name eingerichtet werden kann. Der einfachste Weg ist über das Backend von Wordpress. Damit wird deine Adresse direkt in der Datenbank abgelegt:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.nickyreinert.de/files/image-3.png?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-3-300x61.png" alt=""></a>
-
-
-</p>
+<a href="https://www.nickyreinert.de/files/image-3.png" target="_blank" rel="noopener noreferrer"><img src="https://nickyreinert.de/2018/2018-08-25-checkliste-wordpress-umzug/images/image-3-300x61.png" alt=""></a></p>
 <p>Wenn du auf das Backend keinen Zugriff hast, wählst du den direkten Weg über die <em>wp-config.php</em>. Die Änderungen hier überschreiben die Einstellungen im Backend.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">define(&#39;WP_HOME&#39;,&#39;https://www.nickyreinert.de&#39;);
 </span></span><span class="line"><span class="ln">2</span><span class="cl">define(&#39;WP_SITEURL&#39;,&#39;https://www.nickyreinert.de&#39;);
 </span></span></code></pre></div><p>In der Datenbank befinden sich sehr oft noch andere Verweise auf deine Domain. Bei einem Umzug müssen auch diese angepasst werden. Da das aber ein sehr umfangreicher Prozess ist, empfehle ich dazu das Wordpress-Plugin &ldquo;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://de.wordpress.org/plugins/better-search-replace/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Better Search Replace</a>
-
-
-&rdquo;.</p>
+<a href="https://de.wordpress.org/plugins/better-search-replace/" target="_blank" rel="noopener noreferrer">Better Search Replace</a>&rdquo;.</p>
 <h3 id="fazit">Fazit</h3>
 <p>Wenn du die hier genannten Punkte berücksichtigt hast, hast du eigentlich an alles gedacht. Oft ist es der lokale Cache, der die neue Adresse noch nicht kennt und dann die Sorgenfalten auf die Stirn treibt. Wenn ich einen Punkt vergessen haben sollte oder etwas unklar ist, hinterlasse mir gerne ein Kommentar.</p>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><media:content url="https://nickyreinert.de/images/posts/placeholder.jpg" type="image/jpeg"><media:title>Website-Migration</media:title></media:content><dc:subject>Lesezeit: 5 Minuten</dc:subject><dc:type>checklist</dc:type></item><item><title>Welche Möglichkeiten habe ich, um Weiterleitungen anzulegen?</title><link>https://nickyreinert.de/2016/2016-09-25-welche-moeglichkeiten-habe-ich-um-weiterleitungen-anzulegen/</link><pubDate>Sun, 25 Sep 2016 00:00:00 +0000</pubDate><author>Nicky Reinert</author><dc:creator>Nicky Reinert</dc:creator><guid isPermaLink="true">https://nickyreinert.de/2016/2016-09-25-welche-moeglichkeiten-habe-ich-um-weiterleitungen-anzulegen/</guid><description>Was sind Weiterleitungen? Du hast von einem alten Shop oder Content-Management-System auf ein neues System gewechselt, willst eine neue Permalink-Struktur einführen oder hast einfach nur Inhalte verschoben? Das Problem in solchen Szenarien ist, dass die Verzeichnisstruktur nicht exakt übernommen …</description><content:encoded><![CDATA[<h2 id="was-sind-weiterleitungen">Was sind Weiterleitungen?</h2>
@@ -321,88 +71,13 @@
 <p>Zwei Arten von eingehendem Traffic kann man grundsätzlich unterscheiden: Erstens gibt es den Traffic, der von einer Suchmaschine (<strong>organischer Traffic</strong>) kommt. Die Suchmaschine nutzt dafür einen Index, der sich aber nach bestimmten Regeln aktualisiert. Daneben gibt es Traffic über <strong>Backlinks</strong> von externen Seiten, die keine Suchmaschinen sind. Diese Backlinks sind natürlich auch veränderbar, aber, wenn man es so nennen will, redaktionell gepflegt. Streng genommen könnte man natürlich noch anderen Traffic unterscheiden, wie z. B. den aus der Suchmaschinen-Werbung (<strong>SEA</strong>). Doch da dieser Teil der eigenen Online-Marketing-Kampagne ist, versteht es sich von selbst, dass die Links dort ordentlich gepflegt werden müssen.</p>
 <h2 id="wann-benötige-ich-eine-weiterleitung">Wann benötige ich eine Weiterleitung?</h2>
 <p>Die Suchmaschinen lassen sich eigentlich relativ unkompliziert mit einer aktuellen Sitemap befriedigen, die ja als aktuelles Verzeichnis der eigenen Seite dient. Google bietet in der Search Console sogar an, die Seite 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.google.com/webmasters/tools/home?hl=de&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">neu zu indizieren</a>
-
-
-.</p>
+<a href="https://www.google.com/webmasters/tools/home?hl=de" target="_blank" rel="noopener noreferrer">neu zu indizieren</a>.</p>
 <p>Doch was ist mit den anderen Suchmaschinen und vor allem all den wertvollen Backlinks, die nicht mehr gültig sind? Nicht jeder eingehende Link lässt sich so einfach aktualisieren und führt im ungünstigen Fall zum HTTP-Fehlercode <strong>404 &ldquo;not found&rdquo;</strong>. Dieser sollte aus SEO-Sicht unbedingt vermieden werden – mit eben jenen erwähnten Weiterleitungen.</p>
 <p>Um diese zu implementieren, gibt es freilich mehrere Möglichkeiten. Zunächst sollte man prüfen, welche Backlinks auf die eigene Seite überhaupt existieren. Je nachdem, wie viele Backlinks es gibt und wie die URL-Struktur der eigenen Seite beschaffen ist, bieten sich andere Möglichkeiten an. Man unterscheidet übrigens zwischen der <strong>temporären</strong> (HTTP-Statuscode <strong>302</strong>) und der <strong>permanenten Weiterleitung</strong> (HTTP-Statuscode <strong>301</strong>). Die temporäre Weiterleitung kommt für unseren Fall nicht unbedingt infrage, da wir ja einen Umzug vor uns haben.</p>
 <h2 id="weiterleitung-per-header-in-einer-php-datei">Weiterleitung per <code>header()</code> in einer PHP-Datei</h2>
 <p>Eine ziemlich pragmatische und wenngleich effektive Methode ist es, die alte Ordner-Struktur per Hand nachzubilden und entsprechend PHP-Dateien anzulegen, die jeweils eine <strong>301-Weiterleitung</strong> auf die neue URL enthalten (&quot;
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="http://php.net/manual/de/function.header.php?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">header()</a>
-
-
-&quot;). Das kann man machen, wird bei größeren Systemen aber sehr schnell sehr aufwendig. Die PHP-Datei sollte unter dem Namen <code>index.php</code> in den jeweiligen Ordnern abgelegt werden und folgenden Code enthalten. Es folgt ein Beispiel für eine PHP-Datei, die unter <em>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/altes-ziel/index.php?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.deine-seite.de/altes-ziel/index.php</a>
-
-
-</em> abgelegt ist. Diese enthält folgenden Code:</p>
+<a href="http://php.net/manual/de/function.header.php" target="_blank" rel="noopener noreferrer">header()</a>&quot;). Das kann man machen, wird bei größeren Systemen aber sehr schnell sehr aufwendig. Die PHP-Datei sollte unter dem Namen <code>index.php</code> in den jeweiligen Ordnern abgelegt werden und folgenden Code enthalten. Es folgt ein Beispiel für eine PHP-Datei, die unter <em>
+<a href="https://www.deine-seite.de/altes-ziel/index.php" target="_blank" rel="noopener noreferrer">https://www.deine-seite.de/altes-ziel/index.php</a></em> abgelegt ist. Diese enthält folgenden Code:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="ln">1</span><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
 </span></span><span class="line"><span class="ln">2</span><span class="cl">   <span class="nx">header</span><span class="p">(</span><span class="s2">&#34;Location:https://www.deine-seite.de/neues-ziel/&#34;</span><span class="p">,</span> <span class="k">true</span><span class="p">,</span> <span class="mi">301</span><span class="p">);</span> 
 </span></span><span class="line"><span class="ln">3</span><span class="cl">   <span class="k">exit</span><span class="p">;</span>
@@ -413,32 +88,7 @@
 <li>Das <code>exit</code> am Schluss sorgt dafür, dass das PHP-Skript am Ende auch wirklich abgeschlossen wird und dient hier nur als doppelter Boden.</li>
 </ul>
 <p>Ein schließendes <code>?&gt;</code> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://developer.sugarcrm.com/2011/05/06/why-we-dont-using-closing-php-tags/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">wird nicht benötigt</a>
-
-
-.</p>
+<a href="https://developer.sugarcrm.com/2011/05/06/why-we-dont-using-closing-php-tags/" target="_blank" rel="noopener noreferrer">wird nicht benötigt</a>.</p>
 <p>Das ist nicht nur mühsam, sondern auch nicht dynamisch. Die nächste Variante nutzt eine Weiterleitung mit <code>.htaccess</code>.</p>
 <h2 id="weiterleitung-per-htaccess">Weiterleitung per <code>.htaccess</code></h2>
 <p>In einer <code>.htaccess</code>-Datei gibt es erstmal zwei Möglichkeiten, eine Weiterleitung einzurichten. Nutzt man einen <strong>regulären Ausdruck</strong>, wird entsprechend jeder passende eingehende Traffic abgefangen und an die gewünschte Hauptseite weitergeleitet.</p>
@@ -446,59 +96,9 @@
 <p>Hier zum Beispiel der Unterordner <code>foobar</code>, der als Suchparameter genutzt werden soll:</p>
 <ul>
 <li><strong>Alt:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.deine-seite.de/</a>
-
-
-<strong>foobar</strong></li>
+<a href="https://www.deine-seite.de/" target="_blank" rel="noopener noreferrer">www.deine-seite.de/</a><strong>foobar</strong></li>
 <li><strong>Neu:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.deine-seite.de/index.php?search=&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.deine-seite.de/index.php?search=</a>
-
-
-<strong>foobar</strong></li>
+<a href="https://www.deine-seite.de/index.php?search=" target="_blank" rel="noopener noreferrer">www.deine-seite.de/index.php?search=</a><strong>foobar</strong></li>
 </ul>
 <p>So sieht die dafür notwendige <code>.htaccess</code>-Datei aus:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-apache" data-lang="apache"><span class="line"><span class="ln">1</span><span class="cl"><span class="nb">RewriteEngine</span> <span class="k">On</span>
@@ -513,59 +113,9 @@
 <p><strong>Beispiel:</strong></p>
 <ul>
 <li><strong>Alt:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.shop.de/foobar/hello_world.html?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.shop.de/foobar/hello_world.html</a>
-
-
-</li>
+<a href="https://www.shop.de/foobar/hello_world.html" target="_blank" rel="noopener noreferrer">www.shop.de/foobar/hello_world.html</a></li>
 <li><strong>Neu:</strong> 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.shop.de/index.php?search=foobar%20hello_world&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">www.shop.de/index.php?search=foobar%20hello_world</a>
-
-
-</li>
+<a href="https://www.shop.de/index.php?search=foobar%20hello_world" target="_blank" rel="noopener noreferrer">www.shop.de/index.php?search=foobar%20hello_world</a></li>
 </ul>
 <p>Die <code>.htaccess</code>-Datei muss sich im Unterordner <code>/foobar</code> befinden, der auch physisch vorhanden sein muss. Man könnte die Weiterleitung auch im Root-Verzeichnis anlegen und bräuchte dann den Unterordner nicht. So vermeidet man aber unnötigen Overhead, da die Regel nicht bei den regulären Aufrufen aktiviert wird.</p>
 <figure>

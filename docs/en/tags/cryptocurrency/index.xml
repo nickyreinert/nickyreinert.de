@@ -6,60 +6,10 @@ Goal You’ll learn how to leverage PyTorch, a machine learning …</description
 <h3 id="source-code">Source Code</h3>
 <p>Jumping straight in without perusing my carefully crafted text? Bold move. But sure, go ahead, dive in. No hard feelings, probably. Check out this Colab:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://drive.google.com/file/d/1lUef_DQBOV5Ngs5rLn3pGPWRpu9ho2Qd/view?usp=sharing&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1lUef_DQBOV5Ngs5rLn3pGPWRpu9ho2Qd/view?usp=sharing</a>
-
-
-</p>
+<a href="https://drive.google.com/file/d/1lUef_DQBOV5Ngs5rLn3pGPWRpu9ho2Qd/view?usp=sharing" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1lUef_DQBOV5Ngs5rLn3pGPWRpu9ho2Qd/view?usp=sharing</a></p>
 <h2 id="lets-get-some-data">Let’s get some data</h2>
 <p>We’ll utilize the stock prices of <strong>ADA</strong>, a cryptocurrency operating on the <strong>Cardano</strong> blockchain. 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://support.kraken.com/hc/en-us/articles/360047543791-Downloadable-historical-market-data-time-and-sales-?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><strong>Kraken</strong> provides</a>
-
-
- an extensive archive of historical data encompassing dozens of currencies across various time frames. I’ve opted for the <strong>60-minute time resolution</strong>. Loading this data into a <strong>Pandas</strong> <strong>dataframe</strong> isn’t a significant challenge:</p>
+<a href="https://support.kraken.com/hc/en-us/articles/360047543791-Downloadable-historical-market-data-time-and-sales-" target="_blank" rel="noopener noreferrer"><strong>Kraken</strong> provides</a> an extensive archive of historical data encompassing dozens of currencies across various time frames. I’ve opted for the <strong>60-minute time resolution</strong>. Loading this data into a <strong>Pandas</strong> <strong>dataframe</strong> isn’t a significant challenge:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">df = pd.read_csv(&#34;data/ADAEUR_60.csv&#34;)
 </span></span><span class="line"><span class="ln">2</span><span class="cl">df[&#39;date&#39;] = pd.to_datetime(df[&#39;timestamp&#39;], unit=&#39;s&#39;, errors=&#39;coerce&#39;)
 </span></span><span class="line"><span class="ln">3</span><span class="cl">df[&#39;date&#39;] = pd.to_datetime(df[&#39;date&#39;])
@@ -68,32 +18,7 @@ Goal You’ll learn how to leverage PyTorch, a machine learning …</description
 </span></span></code></pre></div><img src="https://nickyreinert.de/en/2024/2024-01-01-predict-crypto/image.png" alt="alt text"><h3 id="visualize-visualize-visualize">Visualize, Visualize, Visualize</h3>
 <p>One of the most crucial teachings from</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://medium.com/u/dbc019e228f5?source=post_page---user_mention--21873964be4b---------------------------------------&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Daniel Bourke</a>
-
-
-</p>
+<a href="https://medium.com/u/dbc019e228f5?source=post_page---user_mention--21873964be4b---------------------------------------" target="_blank" rel="noopener noreferrer">Daniel Bourke</a></p>
 <p>— a fantastic <strong>PyTorch</strong> and machine learning tutor, and likely much more. As a fellow enthusiast of visualizations, let’s kick things off by plotting the <strong>closing price</strong> and <strong>volume</strong> onto a single chart to gain insights into our data.”</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln"> 1</span><span class="cl"># Downsample the data to not crash the plotting mechanism, we don&#39;t need to plot everything in the dataset
 </span></span><span class="line"><span class="ln"> 2</span><span class="cl">downsampled_df = df.resample(&#39;1D&#39;).mean()
@@ -232,32 +157,7 @@ Goal You’ll learn how to leverage PyTorch, a machine learning …</description
 </span></span><span class="line"><span class="ln">2</span><span class="cl">loss_fn = nn.MSELoss()
 </span></span><span class="line"><span class="ln">3</span><span class="cl">optimizer = torch.optim.AdamW(model_1.parameters(), lr=learning_rate)
 </span></span></code></pre></div><p>And when the model is the brain, this is the hear of our work, “The Loop”. The steps are always the same, according to the “
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.youtube.com/watch?v=Nutpusq_AFw&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">unofficial optimization loop song</a>
-
-
-”:</p>
+<a href="https://www.youtube.com/watch?v=Nutpusq_AFw" target="_blank" rel="noopener noreferrer">unofficial optimization loop song</a>”:</p>
 <ol>
 <li><strong>Activate Training Mode:</strong> Set the model to training mode if your model includes components like dropout or batch normalization that behave differently during training and inference.</li>
 <li><strong>Calculate Predictions:</strong> Pass input data through the model to obtain predictions.</li>
@@ -383,32 +283,7 @@ The token aka the reference is saved …</description><content:encoded><![CDATA[
 <p>First you have to choose an exchange. The most popular one is <strong>OpenSea</strong>. When selecting your exchange, you should consider the transaction fee as well as the cost of <strong>minting.</strong> That’s the initial process of putting the NFT to the blockchain. OpenSea allows you to <strong>mint free of charge.</strong></p>
 <p>Second you need to select a wallet to manage your financials. Depending on the exchange you are using, you can connect different wallets. OpenSea for example currently supports the following wallet providers:</p>
 <img src="https://nickyreinert.de/en/2022/2022-02-19-nft-selling/image.png" alt="Cryptocurrency wallet providers supported by OpenSea"><p>As stated in the screenshot, 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://metamask.io/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer"><strong>MetaMask</strong></a>
-
-
- is one of the most popular wallets. MetaMask comes as a plugin for the <strong>Firefox</strong> browser as well as an app for <strong>iOS</strong> and <strong>Android</strong>. I will not dive into the important security topic here. But IMHO a browser is not the safest place to manage your wallet. For the sake of convenience we will stick to this simple solution.</p>
+<a href="https://metamask.io/" target="_blank" rel="noopener noreferrer"><strong>MetaMask</strong></a> is one of the most popular wallets. MetaMask comes as a plugin for the <strong>Firefox</strong> browser as well as an app for <strong>iOS</strong> and <strong>Android</strong>. I will not dive into the important security topic here. But IMHO a browser is not the safest place to manage your wallet. For the sake of convenience we will stick to this simple solution.</p>
 <h3 id="install-the-metamask-wallet-as-a-firefox-plugin-and-add-a-polygon-wallet">Install the MetaMask wallet as a Firefox plugin and add a Polygon wallet</h3>
 <p>After you downloaded the MetaMask plugin and added it to Firefox the plugin will guide you through the initial setup where you create a password protected wallet. Do not forget to write down the password recovery phrase, a combination of several English words.</p>
 <p>The initial setup creates a wallet for the well known Ethereum network. OpenSea supports the Ethereum and the Polygon network. Polygon is also using the Ethereum blockchain, but has no gas fee, the according currency is called <strong>MATIC</strong>. To also add a Polygon wallet to MetaMask just click on “Ethereum Mainnet” in the upper right and select “Add network” to open the “Add network” form.</p>
@@ -421,62 +296,12 @@ The token aka the reference is saved …</description><content:encoded><![CDATA[
 <p>Hit the save button and you are done!</p>
 <h3 id="create-an-opensea-account">Create an OpenSea account</h3>
 <p>Now change over to 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://opensea.io/login?referrer=%2Faccount&amp;utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">OpenSea</a>
-
-
- to connect your Polgyon wallet. Before you click on the MetaMask button, make sure that MetaMask is currently running in the Polygon network by just clicking the icon in the upper right — this is how it should look like:</p>
+<a href="https://opensea.io/login?referrer=%2Faccount" target="_blank" rel="noopener noreferrer">OpenSea</a> to connect your Polgyon wallet. Before you click on the MetaMask button, make sure that MetaMask is currently running in the Polygon network by just clicking the icon in the upper right — this is how it should look like:</p>
 <img src="https://nickyreinert.de/en/2022/2022-02-19-nft-selling/image-2.png" alt="alt text"><p>Now head back to OpenSea and click the MetaMask button. A popup should open showing your Polygon account with a <strong>balance of 0 Matic</strong>. Continue and confirm the connection request. When you’re done you should see the account overview like that:</p>
 <img src="https://nickyreinert.de/en/2022/2022-02-19-nft-selling/image-3.png" alt="alt text"><h3 id="optional-add-a-balance-to-your-wallet">Optional: Add a balance to your wallet</h3>
 <p>Creating a NFT means putting a piece of information to the blockchain which requires some <strong>computing efforts</strong>, which leads to <strong>energy consumption</strong> thus <strong>costs money</strong>. OpenSea currently does not charge you for the minting process. Just for the case let me quickly go through the top up-process to get some MATIC into your wallet.</p>
 <p>There are several ways to top up your Polygon wallet with MATIC but unfortunately there’s no simple “checkout with PayPal” button. I’m using 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.binance.com?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Binance</a>
-
-
-, one of the better known exchanges, that also supports MATIC. I’m not leading you through the Binance account creation process.</p>
+<a href="https://www.binance.com" target="_blank" rel="noopener noreferrer">Binance</a>, one of the better known exchanges, that also supports MATIC. I’m not leading you through the Binance account creation process.</p>
 <p>You can buy MATIC via the “Buy Crypto” menu on the top and your favorite payment method — just <strong>make sure you select MATIC</strong> as the desired currency.</p>
 <img src="https://nickyreinert.de/en/2022/2022-02-19-nft-selling/image-4.png" alt="alt text"><p>Binance has a bottom limit of <strong>15 EUR</strong> for a trade. This is by fare enough, as you will see later. After you bought some MATIC, the transaction should not take more than a couple of seconds, you need to send the MATIC to your MetaMask wallet. Click on the MetaMask icon in your browser and then on account name — that copies your <strong>wallet address</strong> to the clipboard. <em>Always make sure you selected the Polygon network!</em> It should look like that:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="ln">1</span><span class="cl">0x1db3fgEc712347C312B28ADa94bC1afb7Dd170A01
@@ -493,30 +318,5 @@ The token aka the reference is saved …</description><content:encoded><![CDATA[
 <p>Good luck!</p>
 <p>And there’s the <strong>final</strong> product :)</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://opensea.io/assets/matic/0x2953399124f0cbb46d2cbacd8a89cf0599974963/85924082302081312152251891657020775129690493546484874721949341267311034630145/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://opensea.io/assets/matic/0x2953399124f0cbb46d2cbacd8a89cf0599974963/85924082302081312152251891657020775129690493546484874721949341267311034630145/</a>
-
-
-</p>
+<a href="https://opensea.io/assets/matic/0x2953399124f0cbb46d2cbacd8a89cf0599974963/85924082302081312152251891657020775129690493546484874721949341267311034630145/" target="_blank" rel="noopener noreferrer">https://opensea.io/assets/matic/0x2953399124f0cbb46d2cbacd8a89cf0599974963/85924082302081312152251891657020775129690493546484874721949341267311034630145/</a></p>
 ]]></content:encoded><atom:updated>2026-10-06T10:59:33+02:00</atom:updated><category>anleitungen</category><dc:subject>Lesezeit: 15 Minuten</dc:subject><dc:type>tutorial</dc:type></item></channel></rss>

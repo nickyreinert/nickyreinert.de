@@ -15,63 +15,13 @@
 </figure>
 
 <p>Das Problem, heutzutage: Nicht nur SSL/TLS verhindern, dass du sehen kannst, welche Daten da so durch die Welt geschickt werden. Das ließe sich noch relativ leicht umgehen, wenn man ein <strong>eigenes Root-Zertifikat</strong> auf dem Gerät installieren kann. Das wird aber mittlerweile durch <strong>SSL-Pinning</strong> bei den meisten Apps verhindert. Und das ist auch gut so, denn das schützt dich auch vor ungebetenen Lauschern. Es kostet aber auch ein ganzes Stück Transparenz und es ist tatsächlich nicht so einfach, das zu Forschungszwecken zu umgehen (wie ich 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://nickyreinert.de/en/2025/2025-07-01-monitor-ssl-traffic-on-android/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">letztes Jahr</a>
-
-
- schon herausgefunden habe).</p>
+<a href="https://nickyreinert.de/en/2025/2025-07-01-monitor-ssl-traffic-on-android/" target="_blank" rel="noopener noreferrer">letztes Jahr</a> schon herausgefunden habe).</p>
 <p>Und damit schon der erste Disclaimer: Das Abhören deines eigenen Netzwerkverkehrs ist <strong>prinzipiell erlaubt</strong>. Der Klassiker: Wireshark! Wo es kompliziert wird: Wenn du den Verkehr manipulierst oder Sicherheitsmechanismen umgehst, die z.B. Zugangsdaten schützen sollen. Das sollte dir klar sein. Also: Ich zeige dir hier, wie man zu Forschungszwecke den eigenen verschlüsselten Traffic auswerten kann. Die Anleitung ist nicht dazu geeignet, fremden Verkehr zu überwachen - also, vor allem auch aus technischer Sicht.</p>
 <p>Na dann… let&rsquo;s fetz oder auch nicht.</p>
 <p><em>(Der ganze Spaß läuft hier auf Nobara, jedes andere *nix-Derivat sollte genauso funktionieren)</em></p>
 <h2 id="waydroid-als-android-emulator-vorbereiten">Waydroid als Android-Emulator vorbereiten</h2>
 <p><strong>Waydroid</strong> ist ein Android-Emulator, den du dir hier herunterladen kannst: 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://waydro.id/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://waydro.id/</a>
-
-
-</p>
+<a href="https://waydro.id/" target="_blank" rel="noopener noreferrer">https://waydro.id/</a></p>
 <p>Warum funktioniert das nicht mit dem Android-Emulator aus dem offiziellen Android Studio? Weil die Kombination aus Google Play Services und <strong>Root-Zugang</strong> dort nicht sauber nutzbar ist. Vielleicht hat sich das mittlerweile geändert, aber Waydroid ist hier deutlich bequemer und auch offener.</p>
 <p>Nachdem Waydroid installiert wurde, musst du dein emuliertes Gerät einmal über Google &ldquo;registrieren&rdquo;, dazu brauchst du die <strong>Google Services Framework Android-ID</strong>. Das erlaubt dir später den Zugriff auf die typischen Google-Dienste. Warum brauchst du die? Weil das der offizielle und einfachste Weg ist, um an eine Android-App zu kommen. Klar bekommst du die APK-Datei oft irgendwie auch über Umwege, aber das führt dich entweder im Zweifel zu unseriösen Plattformen oder zu veralteten Versionen. Außerdem fallen Dinge wie die Anmeldung mit dem Google-SSO deutlich schwerer. Wir nutzen also ironischerweise ganz bewusst nicht das Android Studio, wollen durchaus aber auf offiziellen Pfaden wandern.</p>
 <p>Die besagte ID der Android-Installation lässt sich auf drei Wegen auslesen, nicht jeder davon funktioniert. Der schnellste Weg ist über den Waydroid-shell-wrapper - so nenn ich das Teil jetzt mal:</p>
@@ -84,32 +34,7 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sqlite3 /data/data/com.google.android.gsf/databases/gservices.db <span class="s2">&#34;SELECT * FROM main WHERE name=&#39;android_id&#39;;&#34;</span>
 </span></span></code></pre></div><p>Die ID trägst du hier ein:</p>
 <p>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.google.com/android/uncertified/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.google.com/android/uncertified/</a>
-
-
-</p>
+<a href="https://www.google.com/android/uncertified/" target="_blank" rel="noopener noreferrer">https://www.google.com/android/uncertified/</a></p>
 <p>Und dann wartest du <strong>bis zu 24 Stunden</strong>… bis morgen!</p>
 <p>Wenn die Registrierung bei Google erfolgreich war - du musst den Status selber auf der Seite überprüfen - musst du den Google Play Store und das Google Services Framework einmal <strong>komplett zurücksetzen</strong>, damit diese die Registrierung sauber erkennen. Also wieder auf das Gerät gewechselt:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">sudo waydroid shell
@@ -142,89 +67,14 @@
 </span></span><span class="line"><span class="ln">2</span><span class="cl">sudo .venv/bin/python3 main.py install magisk
 </span></span></code></pre></div><p>Magisk bringt ein Modul namens <strong>Zygisk</strong> mit. Das musst du in der Regel nicht extra aktivieren oder installieren. <strong>Zygisk</strong> liefert die Methoden, auf die <strong>LSPosed</strong> gleich zugreifen will.</p>
 <p>Weiter geht&rsquo;s mit <strong>LSPosed</strong> und <strong>JustTrustMe</strong>. Warum brauchst du das? Nur &ldquo;Systemzertifikat&rdquo; reicht heutzutage nicht mehr aus. Die meisten Apps nutzen mittlerweile SSL-Pinning. Dabei wird geprüft, ob das Systemzertifikat dem entspricht, was die App als vertrauenswürdig erwartet. Unser eigenes Zertifikat, das wir ja gerade erst erstellt haben, gehört natürlich nicht dazu (wie das mit den Zertifikaten funktioniert, habe ich übrigens hier mal genauer erklärt: 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://nickyreinert.de/2017/2017-09-30-welche-arten-von-ssl-zertifikaten-gibt-es/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://nickyreinert.de/2017/2017-09-30-welche-arten-von-ssl-zertifikaten-gibt-es/</a>
-
-
-).</p>
+<a href="https://nickyreinert.de/2017/2017-09-30-welche-arten-von-ssl-zertifikaten-gibt-es/" target="_blank" rel="noopener noreferrer">https://nickyreinert.de/2017/2017-09-30-welche-arten-von-ssl-zertifikaten-gibt-es/</a>).</p>
 <p>LSPosed ist ein Framework, das dir erlaubt, beliebige Module in laufende Apps &ldquo;einzuimpfen&rdquo;. Sowas wie eine Cheat-Engine für Android-Apps. <strong>JustTrustMe</strong> ist so ein Modul, das letztlich die Zertifikatsprüfung bzw. SSL-Pinning umgeht. Hier entsteht der <strong>Graubereich</strong>: Du manipulierst eine fremde App. Auf deinem eigenen Gerät ist das im Prinzip erstmal ok, wenn du z.B. einen Forschungszweck verfolgst. Du kannst aber trotzdem gegen die <strong>Nutzungsbedingungen</strong> verstoßen. Das ist nicht illegal, führt aber unter Umständen dazu, dass (d)ein Account gesperrt wird. Vielleicht verstößt du gegen das Urheberrecht, aber auch das nur, wenn du mehr machst als beobachten und untersuchen.</p>
 <p>Beide Apps lädst du dir von GitHub herunter:</p>
 <ul>
 <li>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/LSPosed/LSPosed/releases?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://github.com/LSPosed/LSPosed/releases</a>
-
-
-</li>
+<a href="https://github.com/LSPosed/LSPosed/releases" target="_blank" rel="noopener noreferrer">https://github.com/LSPosed/LSPosed/releases</a></li>
 <li>
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://github.com/Fuzion24/JustTrustMe/releases?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://github.com/Fuzion24/JustTrustMe/releases</a>
-
-
-</li>
+<a href="https://github.com/Fuzion24/JustTrustMe/releases" target="_blank" rel="noopener noreferrer">https://github.com/Fuzion24/JustTrustMe/releases</a></li>
 </ul>
 <p>LSPosed muss entpackt werden und kann dann direkt über <code>waydroid</code> installiert werden (hierzu benötigst du nicht das Helferlein von oben).</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="ln">1</span><span class="cl">unzip -p LSPosed-v1.9.2-7024-zygisk-release.zip manager.apk &gt; lsposed_manager.apk <span class="o">&amp;&amp;</span> waydroid app install lsposed_manager.apk
@@ -261,32 +111,7 @@
 </figure>
 
 <p>Oder der <strong>Zed Attack Proxy</strong> (
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://www.zaproxy.org/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">https://www.zaproxy.org/</a>
-
-
-). Denke nur daran, dass du dann entweder das Geräte-Zertifikat des neuen Proxys installieren musst, oder das bereits installierte Zertifikat von <strong>mitmproxy</strong> weitergibst (siehe den Pfad oben).</p>
+<a href="https://www.zaproxy.org/" target="_blank" rel="noopener noreferrer">https://www.zaproxy.org/</a>). Denke nur daran, dass du dann entweder das Geräte-Zertifikat des neuen Proxys installieren musst, oder das bereits installierte Zertifikat von <strong>mitmproxy</strong> weitergibst (siehe den Pfad oben).</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <p>Oben hatte ich es schon erwähnt, aber hier zum Abschluss noch mal:</p>
 <p>Es ist sehr hilfreich, parallel in einem Terminal mit Waydroid verbunden zu sein:</p>
@@ -328,31 +153,6 @@
 
 <p>Und jetzt sollten sich auch andere Apps installieren lassen.</p>
 <p>Ich hab mir übrigens mal Dozer Demolish angeschaut… wer erinnert sich? 
-
-
-
-
-
-  
-  
-
-  
-  
-
-  
-  
-  
-
-  
-    
-      
-    
-  
-
-  
-  <a href="https://nickyreinert.de/2025/2025-08-06-schmaler-grat-scam-und-unternehmertum/?utm_source=institut-fuer-digitale-herausforderungen&amp;utm_medium=allyourbasearebelongtous" target="_blank" rel="noopener noreferrer">Das ist die App mit dem fragwürdigen Geschäftsmodell. </a>
-
-
-</p>
+<a href="https://nickyreinert.de/2025/2025-08-06-schmaler-grat-scam-und-unternehmertum/" target="_blank" rel="noopener noreferrer">Das ist die App mit dem fragwürdigen Geschäftsmodell. </a></p>
 <p>Und damit viel Spaß beim <em>Sniffen</em>… =)</p>
 ]]></content:encoded><atom:updated>2026-11-08T12:55:50+01:00</atom:updated><category>blog</category><category>anleitungen</category><dc:subject>Lesezeit: 9 Minuten</dc:subject><dc:type>tutorial</dc:type></item></channel></rss>
